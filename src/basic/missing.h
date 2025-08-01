@@ -37,7 +37,9 @@
 #include <sys/resource.h>
 #include <sys/socket.h>
 #include <sys/syscall.h>
+#ifdef HAVE_UCHAR_H
 #include <uchar.h>
+#endif
 #include <unistd.h>
 
 #ifdef HAVE_AUDIT
@@ -550,7 +552,7 @@ struct btrfs_ioctl_quota_ctl_args {
 #  ifdef HAVE___SECURE_GETENV
 #    define secure_getenv __secure_getenv
 #  else
-#    error "neither secure_getenv nor __secure_getenv are available"
+#    define secure_getenv getenv
 #  endif
 #endif
 
@@ -1061,6 +1063,11 @@ struct input_mask {
 #define RENAME_NOREPLACE (1 << 0)
 #endif
 
+#ifndef __COMPAR_FN_T
+#define __COMPAR_FN_T
+typedef int (*__compar_fn_t)(const void *, const void *);
+#endif
+
 #ifndef KCMP_FILE
 #define KCMP_FILE 0
 #endif
@@ -1100,6 +1107,17 @@ typedef int32_t key_serial_t;
 
 #ifndef KEYCTL_DESCRIBE
 #define KEYCTL_DESCRIBE 6
+#endif
+
+#if !HAVE_DECL_STRNDUPA
+#define strndupa(s, n) \
+  ({ \
+    const char *__old = (s); \
+    size_t __len = strnlen(__old, (n)); \
+    char *__new = (char *)alloca(__len + 1); \
+    __new[__len] = '\0'; \
+    (char *)memcpy(__new, __old, __len); \
+  })
 #endif
 
 #ifndef KEYCTL_READ
@@ -1228,3 +1246,4 @@ struct ethtool_link_settings {
 #endif
 
 #include "missing_syscall.h"
+
