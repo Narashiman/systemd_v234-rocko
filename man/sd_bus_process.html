@@ -1,0 +1,46 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><title>sd_bus_process</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><style>
+    a.headerlink {
+      color: #c60f0f;
+      font-size: 0.8em;
+      padding: 0 4px 0 4px;
+      text-decoration: none;
+      visibility: hidden;
+    }
+
+    a.headerlink:hover {
+      background-color: #c60f0f;
+      color: white;
+    }
+
+    h1:hover > a.headerlink, h2:hover > a.headerlink, h3:hover > a.headerlink, dt:hover > a.headerlink {
+      visibility: visible;
+    }
+  </style><a href="index.html">Index </a>·
+  <a href="systemd.directives.html">Directives </a><span style="float:right">systemd 234</span><hr><div class="refentry"><a name="sd_bus_process"></a><div class="titlepage"></div><div class="refnamediv"><h2>Name</h2><p>sd_bus_process — Drive the connection</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="funcsynopsis"><pre class="funcsynopsisinfo">#include &lt;systemd/sd-bus.h&gt;</pre><table border="0" class="funcprototype-table" summary="Function synopsis" style="cellspacing: 0; cellpadding: 0;"><tr><td><code class="funcdef">int <b class="fsfunc">sd_bus_process</b>(</code></td><td>sd_bus *<var class="pdparam">bus</var>, </td></tr><tr><td> </td><td>sd_bus_message **<var class="pdparam">r</var><code>)</code>;</td></tr></table><div class="funcprototype-spacer"> </div></div></div><div class="refsect1"><a name="id-1.5"></a><h2 id="Description">Description<a class="headerlink" title="Permalink to this headline" href="#Description">¶</a></h2><p>
+      <code class="function">sd_bus_process()</code> drives the connection between the
+      message bus and the client. That is, it handles connecting,
+      authentication, and message processing. It should be called in a loop
+      until no further progress can be made or an error occurs.
+    </p><p>
+      Once no further progress can be made,
+      <a href="sd_bus_wait.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_wait</span>(3)</span></a>
+      should be called. Alternatively the user can wait for incoming data on
+      the file descriptor returned by
+      <a href="sd_bus_get_fd.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_get_fd</span>(3)</span></a>.
+    </p><p>
+      <code class="function">sd_bus_process</code> processes at most one incoming
+      message per call.  If the parameter <em class="parameter"><code>r</code></em> is not NULL
+      and the call processed a message, <code class="code">*r</code> is set to this message.
+      The caller owns a reference to this message and should call
+      <a href="sd_bus_message_unref.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_message_unref</span>(3)</span></a>
+      when the message is no longer needed. If <em class="parameter"><code>r</code></em> is not
+      NULL, progress was made, but no message was processed, <code class="code">*r</code> is
+      set to NULL.
+    </p></div><div class="refsect1"><a name="id-1.6"></a><h2 id="Return Value">Return Value<a class="headerlink" title="Permalink to this headline" href="#Return%20Value">¶</a></h2><p>
+      If progress was made, a positive integer is returned. If no progress was
+      made, 0 is returned. If an error occurs, a negative errno-style error code
+      is returned.
+    </p></div><div class="refsect1"><a name="id-1.7"></a><h2 id="See Also">See Also<a class="headerlink" title="Permalink to this headline" href="#See%20Also">¶</a></h2><p>
+      <a href="systemd.html#"><span class="citerefentry"><span class="refentrytitle">systemd</span>(1)</span></a>,
+      <a href="sd-bus.html#"><span class="citerefentry"><span class="refentrytitle">sd-bus</span>(3)</span></a>,
+    </p></div></div></body></html>

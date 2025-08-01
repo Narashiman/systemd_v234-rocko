@@ -1,0 +1,37 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><title>sd_bus_get_fd</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><style>
+    a.headerlink {
+      color: #c60f0f;
+      font-size: 0.8em;
+      padding: 0 4px 0 4px;
+      text-decoration: none;
+      visibility: hidden;
+    }
+
+    a.headerlink:hover {
+      background-color: #c60f0f;
+      color: white;
+    }
+
+    h1:hover > a.headerlink, h2:hover > a.headerlink, h3:hover > a.headerlink, dt:hover > a.headerlink {
+      visibility: visible;
+    }
+  </style><a href="index.html">Index </a>·
+  <a href="systemd.directives.html">Directives </a><span style="float:right">systemd 234</span><hr><div class="refentry"><a name="sd_bus_get_fd"></a><div class="titlepage"></div><div class="refnamediv"><h2>Name</h2><p>sd_bus_get_fd — Get the file descriptor connected to the message bus</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="funcsynopsis"><pre class="funcsynopsisinfo">#include &lt;systemd/sd-bus.h&gt;</pre><table border="0" class="funcprototype-table" summary="Function synopsis" style="cellspacing: 0; cellpadding: 0;"><tr><td><code class="funcdef">int <b class="fsfunc">sd_bus_get_fd</b>(</code></td><td>sd_bus *<var class="pdparam">bus</var><code>)</code>;</td></tr></table><div class="funcprototype-spacer"> </div></div></div><div class="refsect1"><a name="id-1.5"></a><h2 id="Description">Description<a class="headerlink" title="Permalink to this headline" href="#Description">¶</a></h2><p>
+      <code class="function">sd_bus_get_fd()</code> returns the file descriptor used to
+      communicate with the message bus. This descriptor can be used with
+      <a href="http://linux.die.net/man/3/select"><span class="citerefentry"><span class="refentrytitle">select</span>(3)</span></a>,
+      <a href="http://linux.die.net/man/3/poll"><span class="citerefentry"><span class="refentrytitle">poll</span>(3)</span></a>,
+      or similar functions to wait for incoming messages.
+    </p><p>
+      If the bus was created with the
+      <a href="sd_bus_set_fd.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_set_fd</span>(3)</span></a>
+      function, then the <em class="parameter"><code>input_fd</code></em> used in that call is
+      returned.
+    </p></div><div class="refsect1"><a name="id-1.6"></a><h2 id="Return Value">Return Value<a class="headerlink" title="Permalink to this headline" href="#Return%20Value">¶</a></h2><p>
+      Returns the file descriptor used for incoming messages from the message
+      bus.
+    </p></div><div class="refsect1"><a name="id-1.7"></a><h2 id="See Also">See Also<a class="headerlink" title="Permalink to this headline" href="#See%20Also">¶</a></h2><p>
+      <a href="systemd.html#"><span class="citerefentry"><span class="refentrytitle">systemd</span>(1)</span></a>,
+      <a href="sd-bus.html#"><span class="citerefentry"><span class="refentrytitle">sd-bus</span>(3)</span></a>,
+      <a href="sd_bus_set_fd.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_set_fd</span>(3)</span></a>,
+    </p></div></div></body></html>

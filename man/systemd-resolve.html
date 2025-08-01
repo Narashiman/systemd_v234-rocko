@@ -1,0 +1,125 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><title>systemd-resolve</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><style>
+    a.headerlink {
+      color: #c60f0f;
+      font-size: 0.8em;
+      padding: 0 4px 0 4px;
+      text-decoration: none;
+      visibility: hidden;
+    }
+
+    a.headerlink:hover {
+      background-color: #c60f0f;
+      color: white;
+    }
+
+    h1:hover > a.headerlink, h2:hover > a.headerlink, h3:hover > a.headerlink, dt:hover > a.headerlink {
+      visibility: visible;
+    }
+  </style><a href="index.html">Index </a>·
+  <a href="systemd.directives.html">Directives </a><span style="float:right">systemd 234</span><hr><div class="refentry"><a name="systemd-resolve"></a><div class="titlepage"></div><div class="refnamediv"><h2>Name</h2><p>systemd-resolve — Resolve domain names, IPV4 and IPv6 addresses, DNS resource records, and services</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p><code class="command">systemd-resolve</code>  [OPTIONS...]  <em class="replaceable"><code>HOSTNAME</code></em>... </p></div><div class="cmdsynopsis"><p><code class="command">systemd-resolve</code>  [OPTIONS...]  <em class="replaceable"><code>ADDRESS</code></em>... </p></div><div class="cmdsynopsis"><p><code class="command">systemd-resolve</code>  [OPTIONS...]<br><code class="command"> --type=<em class="replaceable"><code>TYPE</code></em></code>   <em class="replaceable"><code>DOMAIN</code></em>... </p></div><div class="cmdsynopsis"><p><code class="command">systemd-resolve</code>  [OPTIONS...]<br><code class="command"> --service</code>   [[<em class="replaceable"><code>NAME</code></em>]
+      <em class="replaceable"><code>TYPE</code></em>] <em class="replaceable"><code>DOMAIN</code></em> </p></div><div class="cmdsynopsis"><p><code class="command">systemd-resolve</code>  [OPTIONS...]<br><code class="command"> --openpgp</code>   <em class="replaceable"><code>USER@DOMAIN</code></em> </p></div><div class="cmdsynopsis"><p><code class="command">systemd-resolve</code>  [OPTIONS...]<br><code class="command"> --tlsa</code>   <em class="replaceable"><code>DOMAIN[<span class="optional">:PORT</span>]</code></em> </p></div><div class="cmdsynopsis"><p><code class="command">systemd-resolve</code>  [OPTIONS...]<br><code class="command"> --statistics</code> </p></div><div class="cmdsynopsis"><p><code class="command">systemd-resolve</code>  [OPTIONS...]<br><code class="command"> --reset-statistics</code> </p></div></div><div class="refsect1"><a name="id-1.5"></a><h2 id="Description">Description<a class="headerlink" title="Permalink to this headline" href="#Description">¶</a></h2><p><span class="command"><strong>systemd-resolve</strong></span> may be used to resolve domain names, IPv4 and IPv6 addresses, DNS resource
+    records and services with the
+    <a href="systemd-resolved.service.html#"><span class="citerefentry"><span class="refentrytitle">systemd-resolved.service</span>(8)</span></a>
+    resolver service. By default, the specified list of parameters will be resolved as hostnames, retrieving their IPv4
+    and IPv6 addresses. If the parameters specified are formatted as IPv4 or IPv6 operation the reverse operation is
+    done, and a hostname is retrieved for the specified addresses.</p><p>The program's output contains information about the protocol used for the look-up and on which network
+    interface the data was discovered. It also contains information on whether the information could be
+    authenticated. All data for which local DNSSEC validation succeeds is considered authenticated. Moreover all data
+    originating from local, trusted sources is also reported authenticated, including resolution of the local host
+    name, the "<code class="literal">localhost</code>" host name or all data from <code class="filename">/etc/hosts</code>.</p><p>The <code class="option">--type=</code> switch may be used to specify a DNS resource record type (A, AAAA, SOA, MX, …) in
+    order to request a specific DNS resource record, instead of the address or reverse address lookups.
+    The special value "<code class="literal">help</code>" may be used to list known values.</p><p>The <code class="option">--service</code> switch may be used to resolve <a class="ulink" href="https://tools.ietf.org/html/rfc2782" target="_top">SRV</a> and <a class="ulink" href="https://tools.ietf.org/html/rfc6763" target="_top">DNS-SD</a> services (see below). In this mode, between one and three
+    arguments are required. If three parameters are passed the first is assumed to be the DNS-SD service name, the
+    second the SRV service type, and the third the domain to search in. In this case a full DNS-SD style SRV and TXT
+    lookup is executed. If only two parameters are specified, the first is assumed to be the SRV service type, and the
+    second the domain to look in. In this case no TXT RR is requested. Finally, if only one parameter is specified, it
+    is assumed to be a domain name, that is already prefixed with an SRV type, and an SRV lookup is done (no
+    TXT).</p><p>The <code class="option">--openpgp</code> switch may be used to query PGP keys stored as
+    <a class="ulink" href="https://tools.ietf.org/html/rfc7929" target="_top">OPENPGPKEY</a> resource records.
+    When this option is specified one or more e-mail address must be specified.</p><p>The <code class="option">--tlsa</code> switch maybe be used to query TLS public
+    keys stored as
+    <a class="ulink" href="https://tools.ietf.org/html/rfc6698" target="_top">TLSA</a> resource records.
+    When this option is specified one or more domain names must be specified.</p><p>The <code class="option">--statistics</code> switch may be used to show resolver statistics, including information about
+    the number of successful and failed DNSSEC validations.</p><p>The <code class="option">--reset-statistics</code> may be used to reset various statistics counters maintained the
+    resolver, including those shown in the <code class="option">--statistics</code> output. This operation requires root
+    privileges.</p></div><div class="refsect1"><a name="id-1.6"></a><h2 id="Options">Options<a class="headerlink" title="Permalink to this headline" href="#Options">¶</a></h2><div class="variablelist"><dl class="variablelist"><dt id="-4"><span class="term"><code class="option">-4</code>, </span><span class="term"><code class="option">-6</code></span><a class="headerlink" title="Permalink to this term" href="#-4">¶</a></dt><dd><p>By default, when resolving a hostname, both IPv4 and IPv6
+        addresses are acquired. By specifying <code class="option">-4</code> only IPv4 addresses are requested, by specifying
+        <code class="option">-6</code> only IPv6 addresses are requested.</p></dd><dt id="-i INTERFACE"><span class="term"><code class="option">-i</code> <em class="replaceable"><code>INTERFACE</code></em>, </span><span class="term"><code class="option">--interface=</code><em class="replaceable"><code>INTERFACE</code></em></span><a class="headerlink" title="Permalink to this term" href="#-i%20INTERFACE">¶</a></dt><dd><p>Specifies the network interface to execute the query on. This may either be specified as numeric
+        interface index or as network interface string (e.g. "<code class="literal">en0</code>"). Note that this option has no
+        effect if system-wide DNS configuration (as configured in <code class="filename">/etc/resolv.conf</code> or
+        <code class="filename">/etc/systemd/resolve.conf</code>) in place of per-link configuration is used.</p></dd><dt id="-p PROTOCOL"><span class="term"><code class="option">-p</code> <em class="replaceable"><code>PROTOCOL</code></em>, </span><span class="term"><code class="option">--protocol=</code><em class="replaceable"><code>PROTOCOL</code></em></span><a class="headerlink" title="Permalink to this term" href="#-p%20PROTOCOL">¶</a></dt><dd><p>Specifies the network protocol for the query. May be one of "<code class="literal">dns</code>"
+        (i.e. classic unicast DNS), "<code class="literal">llmnr</code>" (<a class="ulink" href="https://tools.ietf.org/html/rfc4795" target="_top">Link-Local Multicast Name Resolution</a>),
+        "<code class="literal">llmnr-ipv4</code>", "<code class="literal">llmnr-ipv6</code>" (LLMNR via the indicated underlying IP
+        protocols), "<code class="literal">mdns</code>" (<a class="ulink" href="https://www.ietf.org/rfc/rfc6762.txt" target="_top">Multicast DNS</a>),
+        "<code class="literal">mdns-ipv4</code>", "<code class="literal">mdns-ipv6</code>" (MDNS via the indicated underlying IP protocols).
+        By default the lookup is done via all protocols suitable for the lookup. If used, limits the set of
+        protocols that may be used. Use this option multiple times to enable resolving via multiple protocols at the
+        same time. The setting "<code class="literal">llmnr</code>" is identical to specifying this switch once with
+        "<code class="literal">llmnr-ipv4</code>" and once via "<code class="literal">llmnr-ipv6</code>". Note that this option does not force
+        the service to resolve the operation with the specified protocol, as that might require a suitable network
+        interface and configuration.
+        The special value "<code class="literal">help</code>" may be used to list known values.
+        </p></dd><dt id="-t TYPE"><span class="term"><code class="option">-t</code> <em class="replaceable"><code>TYPE</code></em>, </span><span class="term"><code class="option">--type=</code><em class="replaceable"><code>TYPE</code></em>, </span><span class="term"><code class="option">-c</code> <em class="replaceable"><code>CLASS</code></em>, </span><span class="term"><code class="option">--class=</code><em class="replaceable"><code>CLASS</code></em></span><a class="headerlink" title="Permalink to this term" href="#-t%20TYPE">¶</a></dt><dd><p>Specifies the DNS resource record type (e.g. A, AAAA, MX, …) and class (e.g. IN, ANY, …) to
+        look up. If these options are used a DNS resource record set matching the specified class and type is
+        requested. The class defaults to IN if only a type is specified.
+        The special value "<code class="literal">help</code>" may be used to list known values.
+        </p></dd><dt id="--service"><span class="term"><code class="option">--service</code></span><a class="headerlink" title="Permalink to this term" href="#--service">¶</a></dt><dd><p>Enables service resolution. This enables DNS-SD and simple SRV service resolution, depending
+        on the specified list of parameters (see above).</p></dd><dt id="--service-address=BOOL"><span class="term"><code class="option">--service-address=</code><em class="replaceable"><code>BOOL</code></em></span><a class="headerlink" title="Permalink to this term" href="#--service-address=BOOL">¶</a></dt><dd><p>Takes a boolean parameter. If true (the default), when doing a service lookup with
+        <code class="option">--service</code> the hostnames contained in the SRV resource records are resolved as well.</p></dd><dt id="--service-txt=BOOL"><span class="term"><code class="option">--service-txt=</code><em class="replaceable"><code>BOOL</code></em></span><a class="headerlink" title="Permalink to this term" href="#--service-txt=BOOL">¶</a></dt><dd><p>Takes a boolean parameter. If true (the default), when doing a DNS-SD service lookup with
+        <code class="option">--service</code> the TXT service metadata record is resolved as well.</p></dd><dt id="--openpgp"><span class="term"><code class="option">--openpgp</code></span><a class="headerlink" title="Permalink to this term" href="#--openpgp">¶</a></dt><dd><p>Enables OPENPGPKEY resource record resolution (see above). Specified e-mail
+        addresses are converted to the corresponding DNS domain name, and any OPENPGPKEY keys are
+        printed.</p></dd><dt id="--tlsa"><span class="term"><code class="option">--tlsa</code></span><a class="headerlink" title="Permalink to this term" href="#--tlsa">¶</a></dt><dd><p>Enables TLSA resource record resolution (see above).
+        A query will be performed for each of the specified names prefixed with
+        the port and family
+        ("<code class="literal">_<em class="replaceable"><code>port</code></em>._<em class="replaceable"><code>family</code></em>.<em class="replaceable"><code>domain</code></em></code>").
+        The port number may be specified after a colon
+        ("<code class="literal">:</code>"), otherwise <code class="constant">443</code> will be used
+        by default. The family may be specified as an argument after
+        <code class="option">--tlsa</code>, otherwise <code class="constant">tcp</code> will be
+        used.</p></dd><dt id="--cname=BOOL"><span class="term"><code class="option">--cname=</code><em class="replaceable"><code>BOOL</code></em></span><a class="headerlink" title="Permalink to this term" href="#--cname=BOOL">¶</a></dt><dd><p>Takes a boolean parameter. If true (the default), DNS CNAME or DNAME redirections are
+        followed. Otherwise, if a CNAME or DNAME record is encountered while resolving, an error is
+        returned.</p></dd><dt id="--search=BOOL"><span class="term"><code class="option">--search=</code><em class="replaceable"><code>BOOL</code></em></span><a class="headerlink" title="Permalink to this term" href="#--search=BOOL">¶</a></dt><dd><p>Takes a boolean parameter. If true (the default), any specified single-label hostnames will be
+        searched in the domains configured in the search domain list, if it is non-empty. Otherwise, the search domain
+        logic is disabled.</p></dd><dt id="--raw=payload|packet"><span class="term"><code class="option">--raw</code>[<span class="optional">=payload|packet</span>]</span><a class="headerlink" title="Permalink to this term" href="#--raw=payload%7Cpacket">¶</a></dt><dd><p>Dump the answer as binary data. If there is no argument or if the argument is
+        "<code class="literal">payload</code>", the payload of the packet is exported. If the argument is
+        "<code class="literal">packet</code>", the whole packet is dumped in wire format, prefixed by
+        length specified as a little-endian 64-bit number. This format allows multiple packets
+        to be dumped and unambiguously parsed.</p></dd><dt id="--legend=BOOL"><span class="term"><code class="option">--legend=</code><em class="replaceable"><code>BOOL</code></em></span><a class="headerlink" title="Permalink to this term" href="#--legend=BOOL">¶</a></dt><dd><p>Takes a boolean parameter. If true (the default), column headers and meta information about the
+        query response are shown. Otherwise, this output is suppressed.</p></dd><dt id="--statistics"><span class="term"><code class="option">--statistics</code></span><a class="headerlink" title="Permalink to this term" href="#--statistics">¶</a></dt><dd><p>If specified general resolver statistics are shown, including information whether DNSSEC is
+        enabled and available, as well as resolution and validation statistics.</p></dd><dt id="--reset-statistics"><span class="term"><code class="option">--reset-statistics</code></span><a class="headerlink" title="Permalink to this term" href="#--reset-statistics">¶</a></dt><dd><p>Resets the statistics counters shown in <code class="option">--statistics</code> to zero.</p></dd><dt id="--flush-caches"><span class="term"><code class="option">--flush-caches</code></span><a class="headerlink" title="Permalink to this term" href="#--flush-caches">¶</a></dt><dd><p>Flushes all DNS resource record caches the service maintains locally.</p></dd><dt id="--status"><span class="term"><code class="option">--status</code></span><a class="headerlink" title="Permalink to this term" href="#--status">¶</a></dt><dd><p>Shows the global and per-link DNS settings in currently in effect.</p></dd><dt id="-h"><span class="term"><code class="option">-h</code>, </span><span class="term"><code class="option">--help</code></span><a class="headerlink" title="Permalink to this term" href="#-h">¶</a></dt><dd><p><a name="help-text"></a>Print a short help text and exit.
+    </p></dd><dt id="--version"><span class="term"><code class="option">--version</code></span><a class="headerlink" title="Permalink to this term" href="#--version">¶</a></dt><dd><p><a name="version-text"></a>Print a short version string and exit.</p></dd><dt id="--no-pager"><span class="term"><code class="option">--no-pager</code></span><a class="headerlink" title="Permalink to this term" href="#--no-pager">¶</a></dt><dd><p>Do not pipe output into a pager.</p></dd></dl></div></div><div class="refsect1"><a name="id-1.7"></a><h2 id="Examples">Examples<a class="headerlink" title="Permalink to this headline" href="#Examples">¶</a></h2><div class="example"><a name="id-1.7.2"></a><p class="title"><b>Example 1. Retrieve the addresses of the "<code class="literal">www.0pointer.net</code>" domain</b></p><div class="example-contents"><pre class="programlisting">$ systemd-resolve www.0pointer.net
+www.0pointer.net: 2a01:238:43ed:c300:10c3:bcf3:3266:da74
+                  85.214.157.71
+
+-- Information acquired via protocol DNS in 611.6ms.
+-- Data is authenticated: no
+</pre></div></div><br class="example-break"><div class="example"><a name="id-1.7.3"></a><p class="title"><b>Example 2. Retrieve the domain of the "<code class="literal">85.214.157.71</code>" IP address</b></p><div class="example-contents"><pre class="programlisting">$ systemd-resolve 85.214.157.71
+85.214.157.71: gardel.0pointer.net
+
+-- Information acquired via protocol DNS in 1.2997s.
+-- Data is authenticated: no
+</pre></div></div><br class="example-break"><div class="example"><a name="id-1.7.4"></a><p class="title"><b>Example 3. Retrieve the MX record of the "<code class="literal">yahoo.com</code>" domain</b></p><div class="example-contents"><pre class="programlisting">$ systemd-resolve -t MX yahoo.com --legend=no
+yahoo.com. IN MX    1 mta7.am0.yahoodns.net
+yahoo.com. IN MX    1 mta6.am0.yahoodns.net
+yahoo.com. IN MX    1 mta5.am0.yahoodns.net
+</pre></div></div><br class="example-break"><div class="example"><a name="id-1.7.5"></a><p class="title"><b>Example 4. Resolve an SRV service</b></p><div class="example-contents"><pre class="programlisting">$ systemd-resolve --service _xmpp-server._tcp gmail.com
+_xmpp-server._tcp/gmail.com: alt1.xmpp-server.l.google.com:5269 [priority=20, weight=0]
+                             173.194.210.125
+                             alt4.xmpp-server.l.google.com:5269 [priority=20, weight=0]
+                             173.194.65.125
+                             …
+</pre></div></div><br class="example-break"><div class="example"><a name="id-1.7.6"></a><p class="title"><b>Example 5. Retrieve a PGP key</b></p><div class="example-contents"><pre class="programlisting">$ systemd-resolve --openpgp zbyszek@fedoraproject.org
+d08ee310438ca124a6149ea5cc21b6313b390dce485576eff96f8722._openpgpkey.fedoraproject.org. IN OPENPGPKEY
+        mQINBFBHPMsBEACeInGYJCb+7TurKfb6wGyTottCDtiSJB310i37/6ZYoeIay/5soJjlMyf
+        MFQ9T2XNT/0LM6gTa0MpC1st9LnzYTMsT6tzRly1D1UbVI6xw0g0vE5y2Cjk3xUwAynCsSs
+        …
+</pre></div></div><br class="example-break"><div class="example"><a name="id-1.7.7"></a><p class="title"><b>Example 6. Retrieve a TLS key ("<code class="literal">=tcp</code>" and
+      "<code class="literal">:443</code>" could be skipped)</b></p><div class="example-contents"><pre class="programlisting">$ systemd-resolve --tlsa=tcp fedoraproject.org:443
+_443._tcp.fedoraproject.org IN TLSA 0 0 1 19400be5b7a31fb733917700789d2f0a2471c0c9d506c0e504c06c16d7cb17c0
+        -- Cert. usage: CA constraint
+        -- Selector: Full Certificate
+        -- Matching type: SHA-256
+</pre></div></div><br class="example-break"></div><div class="refsect1"><a name="id-1.8"></a><h2 id="See Also">See Also<a class="headerlink" title="Permalink to this headline" href="#See%20Also">¶</a></h2><p>
+      <a href="systemd.html#"><span class="citerefentry"><span class="refentrytitle">systemd</span>(1)</span></a>,
+      <a href="systemd-resolved.service.html#"><span class="citerefentry"><span class="refentrytitle">systemd-resolved.service</span>(8)</span></a>
+    </p></div></div></body></html>

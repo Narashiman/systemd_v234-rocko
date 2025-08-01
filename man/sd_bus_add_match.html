@@ -1,0 +1,48 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><title>sd_bus_add_match</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><style>
+    a.headerlink {
+      color: #c60f0f;
+      font-size: 0.8em;
+      padding: 0 4px 0 4px;
+      text-decoration: none;
+      visibility: hidden;
+    }
+
+    a.headerlink:hover {
+      background-color: #c60f0f;
+      color: white;
+    }
+
+    h1:hover > a.headerlink, h2:hover > a.headerlink, h3:hover > a.headerlink, dt:hover > a.headerlink {
+      visibility: visible;
+    }
+  </style><a href="index.html">Index </a>·
+  <a href="systemd.directives.html">Directives </a><span style="float:right">systemd 234</span><hr><div class="refentry"><a name="sd_bus_add_match"></a><div class="titlepage"></div><div class="refnamediv"><h2>Name</h2><p>sd_bus_add_match — Add a match rule for message dispatching</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="funcsynopsis"><pre class="funcsynopsisinfo">#include &lt;systemd/sd-bus.h&gt;</pre><table border="0" class="funcprototype-table" summary="Function synopsis" style="cellspacing: 0; cellpadding: 0;"><tr><td><code class="funcdef">int <b class="fsfunc">sd_bus_add_match</b>(</code></td><td>sd_bus *<var class="pdparam">bus</var>, </td></tr><tr><td> </td><td>sd_bus_slot **<var class="pdparam">slot</var>, </td></tr><tr><td> </td><td>const char *<var class="pdparam">match</var>, </td></tr><tr><td> </td><td>sd_bus_message_handler_t <var class="pdparam">callback</var>, </td></tr><tr><td> </td><td>void *<var class="pdparam">userdata</var><code>)</code>;</td></tr></table><div class="funcprototype-spacer"> </div><table border="0" class="funcprototype-table" summary="Function synopsis" style="cellspacing: 0; cellpadding: 0;"><tr><td><code class="funcdef">typedef int (*<b class="fsfunc">sd_bus_message_handler_t</b>)(</code></td><td>sd_bus_message *<var class="pdparam">m</var>, </td></tr><tr><td> </td><td>void *<var class="pdparam">userdata</var>, </td></tr><tr><td> </td><td>sd_bus_error *<var class="pdparam">ret_error</var><code>)</code>;</td></tr></table><div class="funcprototype-spacer"> </div></div></div><div class="refsect1"><a name="id-1.5"></a><h2 id="Description">Description<a class="headerlink" title="Permalink to this headline" href="#Description">¶</a></h2><p>
+      <code class="function">sd_bus_add_match()</code> installs a match rule for incoming messages received on the specified bus
+      connection object <em class="parameter"><code>bus</code></em>. The syntax of the match rule expression passed in
+      <em class="parameter"><code>match</code></em> is described in the <a class="ulink" href="https://dbus.freedesktop.org/doc/dbus-specification.html" target="_top">D-Bus Specification</a>. The specified handler
+      function <em class="parameter"><code>callback</code></em> is called for eaching incoming message matching the specified
+      expression, the <em class="parameter"><code>userdata</code></em> parameter is passed as-is to the callback function.
+    </p><p>
+      On success, and if non-<code class="constant">NULL</code>, the <em class="parameter"><code>slot</code></em> return parameter will be set to
+      a slot object that may be used as a reference to the installed match, and may be utilized to remove it again at a
+      later time with
+      <a href="sd_bus_slot_unref.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_slot_unref</span>(3)</span></a>. If
+      specified as <code class="constant">NULL</code> the lifetime of the match is bound to the lifetime of the bus object itself, and the match
+      cannot be removed independently.
+    </p><p>
+      The message <em class="parameter"><code>m</code></em> passed to the callback is only borrowed, that is, the callback should not
+      call <a href="sd_bus_message_unref.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_message_unref</span>(3)</span></a> on
+      it. If the callback wants to hold on to the message beyond the lifetime of the callback, it needs to call
+      <a href="sd_bus_message_ref.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_message_ref</span>(3)</span></a> to create
+      a new reference.
+    </p><p>
+      If an error occurs during the callback invocation, the callback should return a negative error number. If it
+      wants other callbacks that match the same rule to be called, it should return 0. Otherwise it should return a
+      positive integer.
+    </p></div><div class="refsect1"><a name="id-1.6"></a><h2 id="Return Value">Return Value<a class="headerlink" title="Permalink to this headline" href="#Return%20Value">¶</a></h2><p>
+      On success, <code class="function">sd_bus_add_match()</code> returns 0 or a positive integer. On failure, it returns a
+      negative errno-style error code.
+    </p></div><div class="refsect1"><a name="id-1.7"></a><h2 id="See Also">See Also<a class="headerlink" title="Permalink to this headline" href="#See%20Also">¶</a></h2><p>
+      <a href="systemd.html#"><span class="citerefentry"><span class="refentrytitle">systemd</span>(1)</span></a>,
+      <a href="sd-bus.html#"><span class="citerefentry"><span class="refentrytitle">sd-bus</span>(3)</span></a>
+    </p></div></div></body></html>

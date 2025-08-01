@@ -1,0 +1,80 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><title>networkd.conf</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><style>
+    a.headerlink {
+      color: #c60f0f;
+      font-size: 0.8em;
+      padding: 0 4px 0 4px;
+      text-decoration: none;
+      visibility: hidden;
+    }
+
+    a.headerlink:hover {
+      background-color: #c60f0f;
+      color: white;
+    }
+
+    h1:hover > a.headerlink, h2:hover > a.headerlink, h3:hover > a.headerlink, dt:hover > a.headerlink {
+      visibility: visible;
+    }
+  </style><a href="index.html">Index </a>·
+  <a href="systemd.directives.html">Directives </a><span style="float:right">systemd 234</span><hr><div class="refentry"><a name="networkd.conf"></a><div class="titlepage"></div><div class="refnamediv"><h2>Name</h2><p>networkd.conf, networkd.conf.d — Global Network configuration files</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><p><code class="filename">/etc/systemd/networkd.conf</code></p><p><code class="filename">/etc/systemd/networkd.conf.d/*.conf</code></p><p><code class="filename">/usr/lib/systemd/networkd.conf.d/*.conf</code></p></div><div class="refsect1"><a name="id-1.5"></a><h2 id="Description">Description<a class="headerlink" title="Permalink to this headline" href="#Description">¶</a></h2><p>These configuration files control global network parameters.
+    Currently the DHCP Unique Identifier (DUID).</p></div><div class="refsection"><a name="main-conf"></a><h2>Configuration Directories and Precedence</h2><p>The default configuration is defined during compilation, so a
+    configuration file is only needed when it is necessary to deviate
+    from those defaults. By default, the configuration file in
+    <code class="filename">/etc/systemd/</code> contains commented out entries
+    showing the defaults as a guide to the administrator. This file
+    can be edited to create local overrides.
+    </p><p>When packages need to customize the configuration, they can
+    install configuration snippets in
+    <code class="filename">/usr/lib/systemd/*.conf.d/</code>. Files in
+    <code class="filename">/etc/</code> are reserved for the local
+    administrator, who may use this logic to override the
+    configuration files installed by vendor packages. The main
+    configuration file is read before any of the configuration
+    directories, and has the lowest precedence; entries in a file in
+    any configuration directory override entries in the single
+    configuration file. Files in the
+    <code class="filename">*.conf.d/</code> configuration subdirectories
+    are sorted by their filename in lexicographic order, regardless of
+    which of the subdirectories they reside in. If multiple files
+    specify the same option, the entry in the file with the
+    lexicographically latest name takes precedence.  It is recommended
+    to prefix all filenames in those subdirectories with a two-digit
+    number and a dash, to simplify the ordering of the files.</p><p>To disable a configuration file supplied by the vendor, the
+    recommended way is to place a symlink to
+    <code class="filename">/dev/null</code> in the configuration directory in
+    <code class="filename">/etc/</code>, with the same filename as the vendor
+    configuration file.</p></div><div class="refsect1"><a name="id-1.7"></a><h2 id="[DHCP] Section Options">[DHCP] Section Options<a class="headerlink" title="Permalink to this headline" href="#%5BDHCP%5D%20Section%20Options">¶</a></h2><p>This section configures the DHCP Unique Identifier (DUID) value used by DHCP
+    protocol. DHCPv6 client protocol sends the DHCP Unique Identifier and the interface
+    Identity Association Identifier (IAID) to a DHCP server when acquiring a dynamic IPv6
+    address. DHCPv4 client protocol sends IAID and DUID to the DHCP server when acquiring
+    a dynamic IPv4 address if <code class="option">ClientIdentifier=duid</code>. IAID and DUID allows
+    a DHCP server to uniquely identify the machine and the interface requesting a DHCP IP.
+    To configure IAID and ClientIdentifier, see
+    <a href="systemd.network.html#"><span class="citerefentry"><span class="refentrytitle">systemd.network</span>(5)</span></a>.
+    </p><p>The following options are understood:</p><div class="variablelist"><dl class="variablelist"><dt id="DUIDType="><span class="term"><code class="varname">DUIDType=</code></span><a class="headerlink" title="Permalink to this term" href="#DUIDType=">¶</a></dt><dd><p>Specifies how the DUID should be generated. See
+        <a class="ulink" href="https://tools.ietf.org/html/rfc3315#section-9" target="_top">RFC 3315</a>
+        for a description of all the options.</p><p>The following values are understood:
+        </p><div class="variablelist"><dl class="variablelist"><dt id="vendor "><span class="term"><code class="option">vendor</code> </span><a class="headerlink" title="Permalink to this term" href="#vendor%20">¶</a></dt><dd><p>If "<code class="literal">DUIDType=vendor</code>", then the DUID value will be generated using
+            "<code class="literal">43793</code>" as the vendor identifier (systemd) and hashed contents of
+            <a href="machine-id.html#"><span class="citerefentry"><span class="refentrytitle">machine-id</span>(5)</span></a>.
+            This is the default if <code class="varname">DUIDType=</code> is not specified.
+            </p></dd><dt id="link-layer-time "><span class="term"><code class="option">link-layer-time</code> , </span><span class="term"><code class="option">link-layer</code> , </span><span class="term"><code class="option">uuid</code> </span><a class="headerlink" title="Permalink to this term" href="#link-layer-time%20">¶</a></dt><dd><p>Those values are parsed and can be used to set the DUID type
+            field, but DUID contents must be provided using <code class="varname">DUIDRawData=</code>.
+            </p></dd></dl></div><p>
+        </p><p>In all cases, <code class="varname">DUIDRawData=</code> can be used to override the
+        actual DUID value that is used.</p></dd><dt id="DUIDRawData="><span class="term"><code class="varname">DUIDRawData=</code></span><a class="headerlink" title="Permalink to this term" href="#DUIDRawData=">¶</a></dt><dd><p>Specifies the DHCP DUID value as a single newline-terminated, hexadecimal string, with each
+        byte separated by "<code class="literal">:</code>". The DUID that is sent is composed of the DUID type specified by
+        <code class="varname">DUIDType=</code> and the value configured here.</p><p>The DUID value specified here overrides the DUID that systemd-networkd generates using the machine-id
+        from the <code class="filename">/etc/machine-id</code> file. To configure DUID per-network, see
+        <a href="systemd.network.html#"><span class="citerefentry"><span class="refentrytitle">systemd.network</span>(5)</span></a>.
+        The configured DHCP DUID should conform to the specification in
+        <a class="ulink" href="http://tools.ietf.org/html/rfc3315#section-9" target="_top">RFC 3315</a>,
+        <a class="ulink" href="http://tools.ietf.org/html/rfc6355" target="_top">RFC 6355</a>. To configure IAID, see
+        <a href="systemd.network.html#"><span class="citerefentry"><span class="refentrytitle">systemd.network</span>(5)</span></a>.</p><div class="example"><a name="id-1.7.4.2.2.3"></a><p class="title"><b>Example 1. A <code class="option">DUIDType=vendor</code> with a custom value</b></p><div class="example-contents"><pre class="programlisting">DUIDType=vendor
+DUIDRawData=00:00:ab:11:f9:2a:c2:77:29:f9:5c:00</pre><p>This specifies a 14 byte DUID, with the type DUID-EN ("<code class="literal">00:02</code>"), enterprise number
+          43793 ("<code class="literal">00:00:ab:11</code>"), and identifier value "<code class="literal">f9:2a:c2:77:29:f9:5c:00</code>".
+          </p></div></div><br class="example-break"></dd></dl></div></div><div class="refsect1"><a name="id-1.8"></a><h2 id="See Also">See Also<a class="headerlink" title="Permalink to this headline" href="#See%20Also">¶</a></h2><p>
+      <a href="systemd.html#"><span class="citerefentry"><span class="refentrytitle">systemd</span>(1)</span></a>,
+      <a href="systemd.network.html#"><span class="citerefentry"><span class="refentrytitle">systemd.network</span>(5)</span></a>,
+      <a href="machine-id.html#"><span class="citerefentry"><span class="refentrytitle">machine-id</span>(1)</span></a>
+      </p></div></div></body></html>

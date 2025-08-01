@@ -1,0 +1,313 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><title>systemd.resource-control</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><style>
+    a.headerlink {
+      color: #c60f0f;
+      font-size: 0.8em;
+      padding: 0 4px 0 4px;
+      text-decoration: none;
+      visibility: hidden;
+    }
+
+    a.headerlink:hover {
+      background-color: #c60f0f;
+      color: white;
+    }
+
+    h1:hover > a.headerlink, h2:hover > a.headerlink, h3:hover > a.headerlink, dt:hover > a.headerlink {
+      visibility: visible;
+    }
+  </style><a href="index.html">Index </a>·
+  <a href="systemd.directives.html">Directives </a><span style="float:right">systemd 234</span><hr><div class="refentry"><a name="systemd.resource-control"></a><div class="titlepage"></div><div class="refnamediv"><h2>Name</h2><p>systemd.resource-control — Resource control unit settings</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><p>
+      <code class="filename"><em class="replaceable"><code>slice</code></em>.slice</code>,
+      <code class="filename"><em class="replaceable"><code>scope</code></em>.scope</code>,
+      <code class="filename"><em class="replaceable"><code>service</code></em>.service</code>,
+      <code class="filename"><em class="replaceable"><code>socket</code></em>.socket</code>,
+      <code class="filename"><em class="replaceable"><code>mount</code></em>.mount</code>,
+      <code class="filename"><em class="replaceable"><code>swap</code></em>.swap</code>
+    </p></div><div class="refsect1"><a name="id-1.5"></a><h2 id="Description">Description<a class="headerlink" title="Permalink to this headline" href="#Description">¶</a></h2><p>Unit configuration files for services, slices, scopes, sockets, mount points, and swap devices share a subset
+    of configuration options for resource control of spawned processes. Internally, this relies on the Linux Control
+    Groups (cgroups) kernel concept for organizing processes in a hierarchical tree of named groups for the purpose of
+    resource management.</p><p>This man page lists the configuration options shared by
+    those six unit types. See
+    <a href="systemd.unit.html#"><span class="citerefentry"><span class="refentrytitle">systemd.unit</span>(5)</span></a>
+    for the common options of all unit configuration files, and
+    <a href="systemd.slice.html#"><span class="citerefentry"><span class="refentrytitle">systemd.slice</span>(5)</span></a>,
+    <a href="systemd.scope.html#"><span class="citerefentry"><span class="refentrytitle">systemd.scope</span>(5)</span></a>,
+    <a href="systemd.service.html#"><span class="citerefentry"><span class="refentrytitle">systemd.service</span>(5)</span></a>,
+    <a href="systemd.socket.html#"><span class="citerefentry"><span class="refentrytitle">systemd.socket</span>(5)</span></a>,
+    <a href="systemd.mount.html#"><span class="citerefentry"><span class="refentrytitle">systemd.mount</span>(5)</span></a>,
+    and
+    <a href="systemd.swap.html#"><span class="citerefentry"><span class="refentrytitle">systemd.swap</span>(5)</span></a>
+    for more information on the specific unit configuration files. The
+    resource control configuration options are configured in the
+    [Slice], [Scope], [Service], [Socket], [Mount], or [Swap]
+    sections, depending on the unit type.</p><p>In addition, options which control resources available to programs
+    <span class="emphasis"><em>executed</em></span> by systemd are listed in
+    <a href="systemd.exec.html#"><span class="citerefentry"><span class="refentrytitle">systemd.exec</span>(5)</span></a>.
+    Those options complement options listed here.</p><p>See the <a class="ulink" href="https://www.freedesktop.org/wiki/Software/systemd/ControlGroupInterface/" target="_top">New
+    Control Group Interfaces</a> for an introduction on how to make
+    use of resource control APIs from programs.</p></div><div class="refsect1"><a name="id-1.6"></a><h2 id="Automatic Dependencies">Automatic Dependencies<a class="headerlink" title="Permalink to this headline" href="#Automatic%20Dependencies">¶</a></h2><p>Units with the <code class="varname">Slice=</code> setting set automatically acquire <code class="varname">Requires=</code> and
+    <code class="varname">After=</code> dependencies on the specified slice unit.</p></div><div class="refsect1"><a name="id-1.7"></a><h2 id="Unified and Legacy Control Group Hierarchies">Unified and Legacy Control Group Hierarchies<a class="headerlink" title="Permalink to this headline" href="#Unified%20and%20Legacy%20Control%20Group%20Hierarchies">¶</a></h2><p>The unified control group hierarchy is the new version of kernel control group interface, see <a class="ulink" href="https://www.kernel.org/doc/Documentation/cgroup-v2.txt" target="_top">cgroup-v2.txt</a>. Depending on the resource type,
+    there are differences in resource control capabilities.  Also, because of interface changes, some resource types
+    have separate set of options on the unified hierarchy.</p><p>
+      </p><div class="variablelist"><dl class="variablelist"><dt id="CPU"><span class="term"><code class="option">CPU</code></span><a class="headerlink" title="Permalink to this term" href="#CPU">¶</a></dt><dd><p>Due to the lack of consensus in the kernel community, the CPU controller support on the unified
+            control group hierarchy requires out-of-tree kernel patches. See <a class="ulink" href="https://git.kernel.org/cgit/linux/kernel/git/tj/cgroup.git/tree/Documentation/cgroup-v2-cpu.txt?h=cgroup-v2-cpu" target="_top">cgroup-v2-cpu.txt</a>.</p><p><code class="varname">CPUWeight=</code> and <code class="varname">StartupCPUWeight=</code> replace
+            <code class="varname">CPUShares=</code> and <code class="varname">StartupCPUShares=</code>, respectively.</p><p>The "<code class="literal">cpuacct</code>" controller does not exist separately on the unified hierarchy.</p></dd><dt id="Memory"><span class="term"><code class="option">Memory</code></span><a class="headerlink" title="Permalink to this term" href="#Memory">¶</a></dt><dd><p><code class="varname">MemoryMax=</code> replaces <code class="varname">MemoryLimit=</code>. <code class="varname">MemoryLow=</code>
+            and <code class="varname">MemoryHigh=</code> are effective only on unified hierarchy.</p></dd><dt id="IO"><span class="term"><code class="option">IO</code></span><a class="headerlink" title="Permalink to this term" href="#IO">¶</a></dt><dd><p><code class="varname">IO</code> prefixed settings are superset of and replace <code class="varname">BlockIO</code>
+            prefixed ones. On unified hierarchy, IO resource control also applies to buffered writes.</p></dd></dl></div><p>
+    </p><p>To ease the transition, there is best-effort translation between the two versions of settings. For each
+    controller, if any of the settings for the unified hierarchy are present, all settings for the legacy hierarchy are
+    ignored. If the resulting settings are for the other type of hierarchy, the configurations are translated before
+    application.</p><p>Legacy control group hierarchy (see <a class="ulink" href="https://www.kernel.org/doc/Documentation/cgroup-v1/cgroups.txt" target="_top">cgroups.txt</a>), also called cgroup-v1,
+    doesn't allow safe delegation of controllers to unprivileged processes. If the system uses the legacy control group
+    hierarchy, resource control is disabled for systemd user instance, see
+    <a href="systemd.html#"><span class="citerefentry"><span class="refentrytitle">systemd</span>(1)</span></a>.
+    </p></div><div class="refsect1"><a name="id-1.8"></a><h2 id="Options">Options<a class="headerlink" title="Permalink to this headline" href="#Options">¶</a></h2><p>Units of the types listed above can have settings
+    for resource control configuration:</p><div class="variablelist"><dl class="variablelist"><dt id="CPUAccounting="><span class="term"><code class="varname">CPUAccounting=</code></span><a class="headerlink" title="Permalink to this term" href="#CPUAccounting=">¶</a></dt><dd><p>Turn on CPU usage accounting for this unit. Takes a
+          boolean argument. Note that turning on CPU accounting for
+          one unit will also implicitly turn it on for all units
+          contained in the same slice and for all its parent slices
+          and the units contained therein. The system default for this
+          setting may be controlled with
+          <code class="varname">DefaultCPUAccounting=</code> in
+          <a href="systemd-system.conf.html#"><span class="citerefentry"><span class="refentrytitle">systemd-system.conf</span>(5)</span></a>.</p></dd><dt id="CPUWeight=weight"><span class="term"><code class="varname">CPUWeight=<em class="replaceable"><code>weight</code></em></code>, </span><span class="term"><code class="varname">StartupCPUWeight=<em class="replaceable"><code>weight</code></em></code></span><a class="headerlink" title="Permalink to this term" href="#CPUWeight=weight">¶</a></dt><dd><p>Assign the specified CPU time weight to the processes executed, if the unified control group hierarchy
+          is used on the system. These options take an integer value and control the "<code class="literal">cpu.weight</code>"
+          control group attribute. The allowed range is 1 to 10000. Defaults to 100. For details about this control
+          group attribute, see <a class="ulink" href="https://www.kernel.org/doc/Documentation/cgroup-v2.txt" target="_top">cgroup-v2.txt</a> and <a class="ulink" href="https://www.kernel.org/doc/Documentation/scheduler/sched-design-CFS.txt" target="_top">sched-design-CFS.txt</a>.
+          The available CPU time is split up among all units within one slice relative to their CPU time weight.</p><p>While <code class="varname">StartupCPUWeight=</code> only applies to the startup phase of the system,
+          <code class="varname">CPUWeight=</code> applies to normal runtime of the system, and if the former is not set also to
+          the startup phase. Using <code class="varname">StartupCPUWeight=</code> allows prioritizing specific services at
+          boot-up differently than during normal runtime.</p><p>Implies "<code class="literal">CPUAccounting=true</code>".</p><p>These settings replace <code class="varname">CPUShares=</code> and <code class="varname">StartupCPUShares=</code>.</p></dd><dt id="CPUQuota="><span class="term"><code class="varname">CPUQuota=</code></span><a class="headerlink" title="Permalink to this term" href="#CPUQuota=">¶</a></dt><dd><p>Assign the specified CPU time quota to the processes executed. Takes a percentage value, suffixed with
+          "%". The percentage specifies how much CPU time the unit shall get at maximum, relative to the total CPU time
+          available on one CPU. Use values &gt; 100% for allotting CPU time on more than one CPU. This controls the
+          "<code class="literal">cpu.max</code>" attribute on the unified control group hierarchy and
+          "<code class="literal">cpu.cfs_quota_us</code>" on legacy. For details about these control group attributes, see <a class="ulink" href="https://www.kernel.org/doc/Documentation/cgroup-v2.txt" target="_top">cgroup-v2.txt</a> and <a class="ulink" href="https://www.kernel.org/doc/Documentation/scheduler/sched-design-CFS.txt" target="_top">sched-design-CFS.txt</a>.</p><p>Example: <code class="varname">CPUQuota=20%</code> ensures that the executed processes will never get more than
+          20% CPU time on one CPU.</p><p>Implies "<code class="literal">CPUAccounting=true</code>".</p></dd><dt id="MemoryAccounting="><span class="term"><code class="varname">MemoryAccounting=</code></span><a class="headerlink" title="Permalink to this term" href="#MemoryAccounting=">¶</a></dt><dd><p>Turn on process and kernel memory accounting for this
+          unit. Takes a boolean argument. Note that turning on memory
+          accounting for one unit will also implicitly turn it on for
+          all units contained in the same slice and for all its parent
+          slices and the units contained therein. The system default
+          for this setting may be controlled with
+          <code class="varname">DefaultMemoryAccounting=</code> in
+          <a href="systemd-system.conf.html#"><span class="citerefentry"><span class="refentrytitle">systemd-system.conf</span>(5)</span></a>.</p></dd><dt id="MemoryLow=bytes"><span class="term"><code class="varname">MemoryLow=<em class="replaceable"><code>bytes</code></em></code></span><a class="headerlink" title="Permalink to this term" href="#MemoryLow=bytes">¶</a></dt><dd><p>Specify the best-effort memory usage protection of the executed processes in this unit. If the memory
+          usages of this unit and all its ancestors are below their low boundaries, this unit's memory won't be
+          reclaimed as long as memory can be reclaimed from unprotected units.</p><p>Takes a memory size in bytes. If the value is suffixed with K, M, G or T, the specified memory size is
+          parsed as Kilobytes, Megabytes, Gigabytes, or Terabytes (with the base 1024), respectively. Alternatively, a
+          percentage value may be specified, which is taken relative to the installed physical memory on the
+          system. This controls the "<code class="literal">memory.low</code>" control group attribute. For details about this
+          control group attribute, see <a class="ulink" href="https://www.kernel.org/doc/Documentation/cgroup-v2.txt" target="_top">cgroup-v2.txt</a>.</p><p>Implies "<code class="literal">MemoryAccounting=true</code>".</p><p>This setting is supported only if the unified control group hierarchy is used and disables
+          <code class="varname">MemoryLimit=</code>.</p></dd><dt id="MemoryHigh=bytes"><span class="term"><code class="varname">MemoryHigh=<em class="replaceable"><code>bytes</code></em></code></span><a class="headerlink" title="Permalink to this term" href="#MemoryHigh=bytes">¶</a></dt><dd><p>Specify the high limit on memory usage of the executed processes in this unit. Memory usage may go
+          above the limit if unavoidable, but the processes are heavily slowed down and memory is taken away
+          aggressively in such cases. This is the main mechanism to control memory usage of a unit.</p><p>Takes a memory size in bytes. If the value is suffixed with K, M, G or T, the specified memory size is
+          parsed as Kilobytes, Megabytes, Gigabytes, or Terabytes (with the base 1024), respectively. Alternatively, a
+          percentage value may be specified, which is taken relative to the installed physical memory on the
+          system. If assigned the
+          special value "<code class="literal">infinity</code>", no memory limit is applied. This controls the
+          "<code class="literal">memory.high</code>" control group attribute. For details about this control group attribute, see
+          <a class="ulink" href="https://www.kernel.org/doc/Documentation/cgroup-v2.txt" target="_top">cgroup-v2.txt</a>.</p><p>Implies "<code class="literal">MemoryAccounting=true</code>".</p><p>This setting is supported only if the unified control group hierarchy is used and disables
+          <code class="varname">MemoryLimit=</code>.</p></dd><dt id="MemoryMax=bytes"><span class="term"><code class="varname">MemoryMax=<em class="replaceable"><code>bytes</code></em></code></span><a class="headerlink" title="Permalink to this term" href="#MemoryMax=bytes">¶</a></dt><dd><p>Specify the absolute limit on memory usage of the executed processes in this unit. If memory usage
+          cannot be contained under the limit, out-of-memory killer is invoked inside the unit. It is recommended to
+          use <code class="varname">MemoryHigh=</code> as the main control mechanism and use <code class="varname">MemoryMax=</code> as the
+          last line of defense.</p><p>Takes a memory size in bytes. If the value is suffixed with K, M, G or T, the specified memory size is
+          parsed as Kilobytes, Megabytes, Gigabytes, or Terabytes (with the base 1024), respectively. Alternatively, a
+          percentage value may be specified, which is taken relative to the installed physical memory on the system. If
+          assigned the special value "<code class="literal">infinity</code>", no memory limit is applied. This controls the
+          "<code class="literal">memory.max</code>" control group attribute. For details about this control group attribute, see
+          <a class="ulink" href="https://www.kernel.org/doc/Documentation/cgroup-v2.txt" target="_top">cgroup-v2.txt</a>.</p><p>Implies "<code class="literal">MemoryAccounting=true</code>".</p><p>This setting replaces <code class="varname">MemoryLimit=</code>.</p></dd><dt id="MemorySwapMax=bytes"><span class="term"><code class="varname">MemorySwapMax=<em class="replaceable"><code>bytes</code></em></code></span><a class="headerlink" title="Permalink to this term" href="#MemorySwapMax=bytes">¶</a></dt><dd><p>Specify the absolute limit on swap usage of the executed processes in this unit.</p><p>Takes a swap size in bytes. If the value is suffixed with K, M, G or T, the specified swap size is
+          parsed as Kilobytes, Megabytes, Gigabytes, or Terabytes (with the base 1024), respectively. If assigned the
+          special value "<code class="literal">infinity</code>", no swap limit is applied. This controls the
+          "<code class="literal">memory.swap.max</code>" control group attribute. For details about this control group attribute,
+          see <a class="ulink" href="https://www.kernel.org/doc/Documentation/cgroup-v2.txt" target="_top">cgroup-v2.txt</a>.</p><p>Implies "<code class="literal">MemoryAccounting=true</code>".</p><p>This setting is supported only if the unified control group hierarchy is used and disables
+          <code class="varname">MemoryLimit=</code>.</p></dd><dt id="TasksAccounting="><span class="term"><code class="varname">TasksAccounting=</code></span><a class="headerlink" title="Permalink to this term" href="#TasksAccounting=">¶</a></dt><dd><p>Turn on task accounting for this unit. Takes a
+          boolean argument. If enabled, the system manager will keep
+          track of the number of tasks in the unit. The number of
+          tasks accounted this way includes both kernel threads and
+          userspace processes, with each thread counting
+          individually. Note that turning on tasks accounting for one
+          unit will also implicitly turn it on for all units contained
+          in the same slice and for all its parent slices and the
+          units contained therein. The system default for this setting
+          may be controlled with
+          <code class="varname">DefaultTasksAccounting=</code> in
+          <a href="systemd-system.conf.html#"><span class="citerefentry"><span class="refentrytitle">systemd-system.conf</span>(5)</span></a>.</p></dd><dt id="TasksMax=N"><span class="term"><code class="varname">TasksMax=<em class="replaceable"><code>N</code></em></code></span><a class="headerlink" title="Permalink to this term" href="#TasksMax=N">¶</a></dt><dd><p>Specify the maximum number of tasks that may be created in the unit. This ensures that the number of
+          tasks accounted for the unit (see above) stays below a specific limit. This either takes an absolute number
+          of tasks or a percentage value that is taken relative to the configured maximum number of tasks on the
+          system.  If assigned the special value "<code class="literal">infinity</code>", no tasks limit is applied. This controls
+          the "<code class="literal">pids.max</code>" control group attribute. For details about this control group attribute, see
+          <a class="ulink" href="https://www.kernel.org/doc/Documentation/cgroup-v1/pids.txt" target="_top">pids.txt</a>.</p><p>Implies "<code class="literal">TasksAccounting=true</code>". The
+          system default for this setting may be controlled with
+          <code class="varname">DefaultTasksMax=</code> in
+          <a href="systemd-system.conf.html#"><span class="citerefentry"><span class="refentrytitle">systemd-system.conf</span>(5)</span></a>.</p></dd><dt id="IOAccounting="><span class="term"><code class="varname">IOAccounting=</code></span><a class="headerlink" title="Permalink to this term" href="#IOAccounting=">¶</a></dt><dd><p>Turn on Block I/O accounting for this unit, if the unified control group hierarchy is used on the
+          system. Takes a boolean argument. Note that turning on block I/O accounting for one unit will also implicitly
+          turn it on for all units contained in the same slice and all for its parent slices and the units contained
+          therein. The system default for this setting may be controlled with <code class="varname">DefaultIOAccounting=</code>
+          in
+          <a href="systemd-system.conf.html#"><span class="citerefentry"><span class="refentrytitle">systemd-system.conf</span>(5)</span></a>.</p><p>This setting replaces <code class="varname">BlockIOAccounting=</code> and disables settings prefixed with
+          <code class="varname">BlockIO</code> or <code class="varname">StartupBlockIO</code>.</p></dd><dt id="IOWeight=weight"><span class="term"><code class="varname">IOWeight=<em class="replaceable"><code>weight</code></em></code>, </span><span class="term"><code class="varname">StartupIOWeight=<em class="replaceable"><code>weight</code></em></code></span><a class="headerlink" title="Permalink to this term" href="#IOWeight=weight">¶</a></dt><dd><p>Set the default overall block I/O weight for the executed processes, if the unified control group
+          hierarchy is used on the system. Takes a single weight value (between 1 and 10000) to set the default block
+          I/O weight. This controls the "<code class="literal">io.weight</code>" control group attribute, which defaults to
+          100. For details about this control group attribute, see <a class="ulink" href="https://www.kernel.org/doc/Documentation/cgroup-v2.txt" target="_top">cgroup-v2.txt</a>.  The available I/O
+          bandwidth is split up among all units within one slice relative to their block I/O weight.</p><p>While <code class="varname">StartupIOWeight=</code> only applies
+          to the startup phase of the system,
+          <code class="varname">IOWeight=</code> applies to the later runtime of
+          the system, and if the former is not set also to the startup
+          phase. This allows prioritizing specific services at boot-up
+          differently than during runtime.</p><p>Implies "<code class="literal">IOAccounting=true</code>".</p><p>These settings replace <code class="varname">BlockIOWeight=</code> and <code class="varname">StartupBlockIOWeight=</code>
+          and disable settings prefixed with <code class="varname">BlockIO</code> or <code class="varname">StartupBlockIO</code>.</p></dd><dt id="IODeviceWeight=device weight"><span class="term"><code class="varname">IODeviceWeight=<em class="replaceable"><code>device</code></em> <em class="replaceable"><code>weight</code></em></code></span><a class="headerlink" title="Permalink to this term" href="#IODeviceWeight=device%20weight">¶</a></dt><dd><p>Set the per-device overall block I/O weight for the executed processes, if the unified control group
+          hierarchy is used on the system. Takes a space-separated pair of a file path and a weight value to specify
+          the device specific weight value, between 1 and 10000. (Example: "/dev/sda 1000"). The file path may be
+          specified as path to a block device node or as any other file, in which case the backing block device of the
+          file system of the file is determined. This controls the "<code class="literal">io.weight</code>" control group
+          attribute, which defaults to 100. Use this option multiple times to set weights for multiple devices. For
+          details about this control group attribute, see <a class="ulink" href="https://www.kernel.org/doc/Documentation/cgroup-v2.txt" target="_top">cgroup-v2.txt</a>.</p><p>Implies "<code class="literal">IOAccounting=true</code>".</p><p>This setting replaces <code class="varname">BlockIODeviceWeight=</code> and disables settings prefixed with
+          <code class="varname">BlockIO</code> or <code class="varname">StartupBlockIO</code>.</p></dd><dt id="IOReadBandwidthMax=device bytes"><span class="term"><code class="varname">IOReadBandwidthMax=<em class="replaceable"><code>device</code></em> <em class="replaceable"><code>bytes</code></em></code>, </span><span class="term"><code class="varname">IOWriteBandwidthMax=<em class="replaceable"><code>device</code></em> <em class="replaceable"><code>bytes</code></em></code></span><a class="headerlink" title="Permalink to this term" href="#IOReadBandwidthMax=device%20bytes">¶</a></dt><dd><p>Set the per-device overall block I/O bandwidth maximum limit for the executed processes, if the unified
+          control group hierarchy is used on the system. This limit is not work-conserving and the executed processes
+          are not allowed to use more even if the device has idle capacity.  Takes a space-separated pair of a file
+          path and a bandwidth value (in bytes per second) to specify the device specific bandwidth. The file path may
+          be a path to a block device node, or as any other file in which case the backing block device of the file
+          system of the file is used. If the bandwidth is suffixed with K, M, G, or T, the specified bandwidth is
+          parsed as Kilobytes, Megabytes, Gigabytes, or Terabytes, respectively, to the base of 1000. (Example:
+          "/dev/disk/by-path/pci-0000:00:1f.2-scsi-0:0:0:0 5M"). This controls the "<code class="literal">io.max</code>" control
+          group attributes. Use this option multiple times to set bandwidth limits for multiple devices. For details
+          about this control group attribute, see <a class="ulink" href="https://www.kernel.org/doc/Documentation/cgroup-v2.txt" target="_top">cgroup-v2.txt</a>.
+          </p><p>Implies "<code class="literal">IOAccounting=true</code>".</p><p>These settings replace <code class="varname">BlockIOReadBandwidth=</code> and
+          <code class="varname">BlockIOWriteBandwidth=</code> and disable settings prefixed with <code class="varname">BlockIO</code> or
+          <code class="varname">StartupBlockIO</code>.</p></dd><dt id="IOReadIOPSMax=device IOPS"><span class="term"><code class="varname">IOReadIOPSMax=<em class="replaceable"><code>device</code></em> <em class="replaceable"><code>IOPS</code></em></code>, </span><span class="term"><code class="varname">IOWriteIOPSMax=<em class="replaceable"><code>device</code></em> <em class="replaceable"><code>IOPS</code></em></code></span><a class="headerlink" title="Permalink to this term" href="#IOReadIOPSMax=device%20IOPS">¶</a></dt><dd><p>Set the per-device overall block I/O IOs-Per-Second maximum limit for the executed processes, if the
+          unified control group hierarchy is used on the system. This limit is not work-conserving and the executed
+          processes are not allowed to use more even if the device has idle capacity.  Takes a space-separated pair of
+          a file path and an IOPS value to specify the device specific IOPS. The file path may be a path to a block
+          device node, or as any other file in which case the backing block device of the file system of the file is
+          used. If the IOPS is suffixed with K, M, G, or T, the specified IOPS is parsed as KiloIOPS, MegaIOPS,
+          GigaIOPS, or TeraIOPS, respectively, to the base of 1000. (Example:
+          "/dev/disk/by-path/pci-0000:00:1f.2-scsi-0:0:0:0 1K"). This controls the "<code class="literal">io.max</code>" control
+          group attributes. Use this option multiple times to set IOPS limits for multiple devices. For details about
+          this control group attribute, see <a class="ulink" href="https://www.kernel.org/doc/Documentation/cgroup-v2.txt" target="_top">cgroup-v2.txt</a>.
+          </p><p>Implies "<code class="literal">IOAccounting=true</code>".</p><p>These settings are supported only if the unified control group hierarchy is used and disable settings
+          prefixed with <code class="varname">BlockIO</code> or <code class="varname">StartupBlockIO</code>.</p></dd><dt id="DeviceAllow="><span class="term"><code class="varname">DeviceAllow=</code></span><a class="headerlink" title="Permalink to this term" href="#DeviceAllow=">¶</a></dt><dd><p>Control access to specific device nodes by the
+          executed processes. Takes two space-separated strings: a
+          device node specifier followed by a combination of
+          <code class="constant">r</code>, <code class="constant">w</code>,
+          <code class="constant">m</code> to control
+          <span class="emphasis"><em>r</em></span>eading, <span class="emphasis"><em>w</em></span>riting,
+          or creation of the specific device node(s) by the unit
+          (<span class="emphasis"><em>m</em></span>knod), respectively. This controls
+          the "<code class="literal">devices.allow</code>" and
+          "<code class="literal">devices.deny</code>" control group
+          attributes. For details about these control group
+          attributes, see <a class="ulink" href="https://www.kernel.org/doc/Documentation/cgroup-v1/devices.txt" target="_top">devices.txt</a>.</p><p>The device node specifier is either a path to a device
+          node in the file system, starting with
+          <code class="filename">/dev/</code>, or a string starting with either
+          "<code class="literal">char-</code>" or "<code class="literal">block-</code>"
+          followed by a device group name, as listed in
+          <code class="filename">/proc/devices</code>. The latter is useful to
+          whitelist all current and future devices belonging to a
+          specific device group at once. The device group is matched
+          according to file name globbing rules, you may hence use the
+          "<code class="literal">*</code>" and "<code class="literal">?</code>"
+          wildcards. Examples: <code class="filename">/dev/sda5</code> is a
+          path to a device node, referring to an ATA or SCSI block
+          device. "<code class="literal">char-pts</code>" and
+          "<code class="literal">char-alsa</code>" are specifiers for all pseudo
+          TTYs and all ALSA sound devices,
+          respectively. "<code class="literal">char-cpu/*</code>" is a specifier
+          matching all CPU related device groups.</p></dd><dt id="DevicePolicy=auto|closed|strict"><span class="term"><code class="varname">DevicePolicy=auto|closed|strict</code></span><a class="headerlink" title="Permalink to this term" href="#DevicePolicy=auto%7Cclosed%7Cstrict">¶</a></dt><dd><p>
+            Control the policy for allowing device access:
+          </p><div class="variablelist"><dl class="variablelist"><dt id="strict"><span class="term"><code class="option">strict</code></span><a class="headerlink" title="Permalink to this term" href="#strict">¶</a></dt><dd><p>means to only allow types of access that are
+                explicitly specified.</p></dd><dt id="closed"><span class="term"><code class="option">closed</code></span><a class="headerlink" title="Permalink to this term" href="#closed">¶</a></dt><dd><p>in addition, allows access to standard pseudo
+                devices including
+                <code class="filename">/dev/null</code>,
+                <code class="filename">/dev/zero</code>,
+                <code class="filename">/dev/full</code>,
+                <code class="filename">/dev/random</code>, and
+                <code class="filename">/dev/urandom</code>.
+                </p></dd><dt id="auto"><span class="term"><code class="option">auto</code></span><a class="headerlink" title="Permalink to this term" href="#auto">¶</a></dt><dd><p>
+                  in addition, allows access to all devices if no
+                  explicit <code class="varname">DeviceAllow=</code> is present.
+                  This is the default.
+                </p></dd></dl></div></dd><dt id="Slice="><span class="term"><code class="varname">Slice=</code></span><a class="headerlink" title="Permalink to this term" href="#Slice=">¶</a></dt><dd><p>The name of the slice unit to place the unit
+          in. Defaults to <code class="filename">system.slice</code> for all
+          non-instantiated units of all unit types (except for slice
+          units themselves see below). Instance units are by default
+          placed in a subslice of <code class="filename">system.slice</code>
+          that is named after the template name.</p><p>This option may be used to arrange systemd units in a
+          hierarchy of slices each of which might have resource
+          settings applied.</p><p>For units of type slice, the only accepted value for
+          this setting is the parent slice. Since the name of a slice
+          unit implies the parent slice, it is hence redundant to ever
+          set this parameter directly for slice units.</p><p>Special care should be taken when relying on the default slice assignment in templated service units
+          that have <code class="varname">DefaultDependencies=no</code> set, see
+          <a href="systemd.service.html#"><span class="citerefentry"><span class="refentrytitle">systemd.service</span>(5)</span></a>, section
+          "Automatic Dependencies" for details.</p></dd><dt id="Delegate="><span class="term"><code class="varname">Delegate=</code></span><a class="headerlink" title="Permalink to this term" href="#Delegate=">¶</a></dt><dd><p>Turns on delegation of further resource control
+          partitioning to processes of the unit. For unprivileged
+          services (i.e. those using the <code class="varname">User=</code>
+          setting), this allows processes to create a subhierarchy
+          beneath its control group path. For privileged services and
+          scopes, this ensures the processes will have all control
+          group controllers enabled.</p></dd></dl></div></div><div class="refsect1"><a name="id-1.9"></a><h2 id="Deprecated Options">Deprecated Options<a class="headerlink" title="Permalink to this headline" href="#Deprecated%20Options">¶</a></h2><p>The following options are deprecated. Use the indicated superseding options instead:</p><div class="variablelist"><dl class="variablelist"><dt id="CPUShares=weight"><span class="term"><code class="varname">CPUShares=<em class="replaceable"><code>weight</code></em></code>, </span><span class="term"><code class="varname">StartupCPUShares=<em class="replaceable"><code>weight</code></em></code></span><a class="headerlink" title="Permalink to this term" href="#CPUShares=weight">¶</a></dt><dd><p>Assign the specified CPU time share weight to the processes executed. These options take an integer
+          value and control the "<code class="literal">cpu.shares</code>" control group attribute. The allowed range is 2 to
+          262144. Defaults to 1024. For details about this control group attribute, see <a class="ulink" href="https://www.kernel.org/doc/Documentation/scheduler/sched-design-CFS.txt" target="_top">sched-design-CFS.txt</a>.
+          The available CPU time is split up among all units within one slice relative to their CPU time share
+          weight.</p><p>While <code class="varname">StartupCPUShares=</code> only applies to the startup phase of the system,
+          <code class="varname">CPUShares=</code> applies to normal runtime of the system, and if the former is not set also to
+          the startup phase. Using <code class="varname">StartupCPUShares=</code> allows prioritizing specific services at
+          boot-up differently than during normal runtime.</p><p>Implies "<code class="literal">CPUAccounting=true</code>".</p><p>These settings are deprecated. Use <code class="varname">CPUWeight=</code> and
+          <code class="varname">StartupCPUWeight=</code> instead.</p></dd><dt id="MemoryLimit=bytes"><span class="term"><code class="varname">MemoryLimit=<em class="replaceable"><code>bytes</code></em></code></span><a class="headerlink" title="Permalink to this term" href="#MemoryLimit=bytes">¶</a></dt><dd><p>Specify the limit on maximum memory usage of the executed processes. The limit specifies how much
+          process and kernel memory can be used by tasks in this unit. Takes a memory size in bytes. If the value is
+          suffixed with K, M, G or T, the specified memory size is parsed as Kilobytes, Megabytes, Gigabytes, or
+          Terabytes (with the base 1024), respectively. Alternatively, a percentage value may be specified, which is
+          taken relative to the installed physical memory on the system. If assigned the special value
+          "<code class="literal">infinity</code>", no memory limit is applied. This controls the
+          "<code class="literal">memory.limit_in_bytes</code>" control group attribute. For details about this control group
+          attribute, see <a class="ulink" href="https://www.kernel.org/doc/Documentation/cgroup-v1/memory.txt" target="_top">memory.txt</a>.</p><p>Implies "<code class="literal">MemoryAccounting=true</code>".</p><p>This setting is deprecated. Use <code class="varname">MemoryMax=</code> instead.</p></dd><dt id="BlockIOAccounting="><span class="term"><code class="varname">BlockIOAccounting=</code></span><a class="headerlink" title="Permalink to this term" href="#BlockIOAccounting=">¶</a></dt><dd><p>Turn on Block I/O accounting for this unit, if the legacy control group hierarchy is used on the
+          system. Takes a boolean argument. Note that turning on block I/O accounting for one unit will also implicitly
+          turn it on for all units contained in the same slice and all for its parent slices and the units contained
+          therein. The system default for this setting may be controlled with
+          <code class="varname">DefaultBlockIOAccounting=</code> in
+          <a href="systemd-system.conf.html#"><span class="citerefentry"><span class="refentrytitle">systemd-system.conf</span>(5)</span></a>.</p><p>This setting is deprecated. Use <code class="varname">IOAccounting=</code> instead.</p></dd><dt id="BlockIOWeight=weight"><span class="term"><code class="varname">BlockIOWeight=<em class="replaceable"><code>weight</code></em></code>, </span><span class="term"><code class="varname">StartupBlockIOWeight=<em class="replaceable"><code>weight</code></em></code></span><a class="headerlink" title="Permalink to this term" href="#BlockIOWeight=weight">¶</a></dt><dd><p>Set the default overall block I/O weight for the executed processes, if the legacy control
+        group hierarchy is used on the system. Takes a single weight value (between 10 and 1000) to set the default
+        block I/O weight. This controls the "<code class="literal">blkio.weight</code>" control group attribute, which defaults to
+        500. For details about this control group attribute, see <a class="ulink" href="https://www.kernel.org/doc/Documentation/cgroup-v1/blkio-controller.txt" target="_top">blkio-controller.txt</a>.
+        The available I/O bandwidth is split up among all units within one slice relative to their block I/O
+        weight.</p><p>While <code class="varname">StartupBlockIOWeight=</code> only
+        applies to the startup phase of the system,
+        <code class="varname">BlockIOWeight=</code> applies to the later runtime
+        of the system, and if the former is not set also to the
+        startup phase. This allows prioritizing specific services at
+        boot-up differently than during runtime.</p><p>Implies
+        "<code class="literal">BlockIOAccounting=true</code>".</p><p>These settings are deprecated. Use <code class="varname">IOWeight=</code> and <code class="varname">StartupIOWeight=</code>
+        instead.</p></dd><dt id="BlockIODeviceWeight=device weight"><span class="term"><code class="varname">BlockIODeviceWeight=<em class="replaceable"><code>device</code></em> <em class="replaceable"><code>weight</code></em></code></span><a class="headerlink" title="Permalink to this term" href="#BlockIODeviceWeight=device%20weight">¶</a></dt><dd><p>Set the per-device overall block I/O weight for the executed processes, if the legacy control group
+          hierarchy is used on the system. Takes a space-separated pair of a file path and a weight value to specify
+          the device specific weight value, between 10 and 1000. (Example: "/dev/sda 500"). The file path may be
+          specified as path to a block device node or as any other file, in which case the backing block device of the
+          file system of the file is determined. This controls the "<code class="literal">blkio.weight_device</code>" control group
+          attribute, which defaults to 1000. Use this option multiple times to set weights for multiple devices. For
+          details about this control group attribute, see <a class="ulink" href="https://www.kernel.org/doc/Documentation/cgroup-v1/blkio-controller.txt" target="_top">blkio-controller.txt</a>.</p><p>Implies
+          "<code class="literal">BlockIOAccounting=true</code>".</p><p>This setting is deprecated. Use <code class="varname">IODeviceWeight=</code> instead.</p></dd><dt id="BlockIOReadBandwidth=device bytes"><span class="term"><code class="varname">BlockIOReadBandwidth=<em class="replaceable"><code>device</code></em> <em class="replaceable"><code>bytes</code></em></code>, </span><span class="term"><code class="varname">BlockIOWriteBandwidth=<em class="replaceable"><code>device</code></em> <em class="replaceable"><code>bytes</code></em></code></span><a class="headerlink" title="Permalink to this term" href="#BlockIOReadBandwidth=device%20bytes">¶</a></dt><dd><p>Set the per-device overall block I/O bandwidth limit for the executed processes, if the legacy control
+          group hierarchy is used on the system. Takes a space-separated pair of a file path and a bandwidth value (in
+          bytes per second) to specify the device specific bandwidth. The file path may be a path to a block device
+          node, or as any other file in which case the backing block device of the file system of the file is used. If
+          the bandwidth is suffixed with K, M, G, or T, the specified bandwidth is parsed as Kilobytes, Megabytes,
+          Gigabytes, or Terabytes, respectively, to the base of 1000. (Example:
+          "/dev/disk/by-path/pci-0000:00:1f.2-scsi-0:0:0:0 5M"). This controls the
+          "<code class="literal">blkio.throttle.read_bps_device</code>" and "<code class="literal">blkio.throttle.write_bps_device</code>"
+          control group attributes. Use this option multiple times to set bandwidth limits for multiple devices. For
+          details about these control group attributes, see <a class="ulink" href="https://www.kernel.org/doc/Documentation/cgroup-v1/blkio-controller.txt" target="_top">blkio-controller.txt</a>.
+          </p><p>Implies
+          "<code class="literal">BlockIOAccounting=true</code>".</p><p>These settings are deprecated. Use <code class="varname">IOReadBandwidthMax=</code> and
+          <code class="varname">IOWriteBandwidthMax=</code> instead.</p></dd></dl></div></div><div class="refsect1"><a name="id-1.10"></a><h2 id="See Also">See Also<a class="headerlink" title="Permalink to this headline" href="#See%20Also">¶</a></h2><p>
+      <a href="systemd.html#"><span class="citerefentry"><span class="refentrytitle">systemd</span>(1)</span></a>,
+      <a href="systemd.unit.html#"><span class="citerefentry"><span class="refentrytitle">systemd.unit</span>(5)</span></a>,
+      <a href="systemd.service.html#"><span class="citerefentry"><span class="refentrytitle">systemd.service</span>(5)</span></a>,
+      <a href="systemd.slice.html#"><span class="citerefentry"><span class="refentrytitle">systemd.slice</span>(5)</span></a>,
+      <a href="systemd.scope.html#"><span class="citerefentry"><span class="refentrytitle">systemd.scope</span>(5)</span></a>,
+      <a href="systemd.socket.html#"><span class="citerefentry"><span class="refentrytitle">systemd.socket</span>(5)</span></a>,
+      <a href="systemd.mount.html#"><span class="citerefentry"><span class="refentrytitle">systemd.mount</span>(5)</span></a>,
+      <a href="systemd.swap.html#"><span class="citerefentry"><span class="refentrytitle">systemd.swap</span>(5)</span></a>,
+      <a href="systemd.exec.html#"><span class="citerefentry"><span class="refentrytitle">systemd.exec</span>(5)</span></a>,
+      <a href="systemd.directives.html#"><span class="citerefentry"><span class="refentrytitle">systemd.directives</span>(7)</span></a>,
+      <a href="systemd.special.html#"><span class="citerefentry"><span class="refentrytitle">systemd.special</span>(7)</span></a>,
+      The documentation for control groups and specific controllers in the Linux kernel:
+      <a class="ulink" href="https://www.kernel.org/doc/Documentation/cgroup-v1/cgroups.txt" target="_top">cgroups.txt</a>,
+      <a class="ulink" href="https://www.kernel.org/doc/Documentation/cgroup-v1/cpuacct.txt" target="_top">cpuacct.txt</a>,
+      <a class="ulink" href="https://www.kernel.org/doc/Documentation/cgroup-v1/memory.txt" target="_top">memory.txt</a>,
+      <a class="ulink" href="https://www.kernel.org/doc/Documentation/cgroup-v1/blkio-controller.txt" target="_top">blkio-controller.txt</a>.
+    </p></div></div></body></html>

@@ -1,0 +1,60 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><title>sd-bus</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><style>
+    a.headerlink {
+      color: #c60f0f;
+      font-size: 0.8em;
+      padding: 0 4px 0 4px;
+      text-decoration: none;
+      visibility: hidden;
+    }
+
+    a.headerlink:hover {
+      background-color: #c60f0f;
+      color: white;
+    }
+
+    h1:hover > a.headerlink, h2:hover > a.headerlink, h3:hover > a.headerlink, dt:hover > a.headerlink {
+      visibility: visible;
+    }
+  </style><a href="index.html">Index </a>·
+  <a href="systemd.directives.html">Directives </a><span style="float:right">systemd 234</span><hr><div class="refentry"><a name="sd-bus"></a><div class="titlepage"></div><div class="refnamediv"><h2>Name</h2><p>sd-bus — A lightweight D-Bus IPC client library</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="funcsynopsis"><pre class="funcsynopsisinfo">#include &lt;systemd/sd-bus.h&gt;</pre></div><div class="cmdsynopsis"><p><code class="command">pkg-config --cflags --libs libsystemd</code> </p></div></div><div class="refsect1"><a name="id-1.5"></a><h2 id="Description">Description<a class="headerlink" title="Permalink to this headline" href="#Description">¶</a></h2><p><code class="filename">sd-bus.h</code> provides an implementation of a D-Bus IPC client. See
+    <a class="ulink" href="https://www.freedesktop.org/software/dbus/" target="_top">https://www.freedesktop.org/software/dbus/</a>
+    for more information about D-Bus IPC.
+    </p><p>See
+    <a href="sd-bus-errors.html#"><span class="citerefentry"><span class="refentrytitle">sd-bus-errors</span>(3)</span></a>,
+    <a href="sd_bus_creds_get_pid.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_creds_get_pid</span>(3)</span></a>,
+    <a href="sd_bus_creds_new_from_pid.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_creds_new_from_pid</span>(3)</span></a>,
+    <a href="sd_bus_default.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_default</span>(3)</span></a>,
+    <a href="sd_bus_error.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_error</span>(3)</span></a>,
+    <a href="sd_bus_error_add_map.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_error_add_map</span>(3)</span></a>,
+    <a href="sd_bus_get_name_creds.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_get_name_creds</span>(3)</span></a>,
+    <a href="sd_bus_get_owner_creds.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_get_owner_creds</span>(3)</span></a>,
+    <a href="sd_bus_message_append.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_message_append</span>(3)</span></a>,
+    <a href="sd_bus_message_append_array.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_message_append_array</span>(3)</span></a>,
+    <a href="sd_bus_message_append_basic.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_message_append_basic</span>(3)</span></a>,
+    <a href="sd_bus_message_append_string_memfd.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_message_append_string_memfd</span>(3)</span></a>,
+    <a href="sd_bus_message_append_strv.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_message_append_strv</span>(3)</span></a>,
+    <a href="sd_bus_message_can_send.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_message_can_send</span>(3)</span></a>,
+    <a href="sd_bus_message_get_cookie.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_message_get_cookie</span>(3)</span></a>,
+    <a href="sd_bus_message_get_monotonic_usec.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_message_get_monotonic_usec</span>(3)</span></a>,
+    <a href="sd_bus_negotiate_fds.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_negotiate_fds</span>(3)</span></a>,
+    <a href="sd_bus_new.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_new</span>(3)</span></a>,
+    <a href="sd_bus_path_encode.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_path_encode</span>(3)</span></a>,
+    <a href="sd_bus_request_name.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_request_name</span>(3)</span></a>,
+    <a href="sd_bus_send.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_send</span>(3)</span></a>,
+    <a href="sd_bus_set_address.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_set_address</span>(3)</span></a>,
+    <a href="sd_bus_set_allow_interactive_authorization.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_set_allow_interactive_authorization</span>(3)</span></a>
+    <a href="sd_bus_set_description.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_set_description</span>(3)</span></a>,
+    <a href="sd_bus_set_prepare.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_set_prepare</span>(3)</span></a>,
+    <a href="sd_bus_start.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_start</span>(3)</span></a>,
+    <a href="sd_bus_track_add_name.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_track_add_name</span>(3)</span></a>,
+    <a href="sd_bus_track_new.html#"><span class="citerefentry"><span class="refentrytitle">sd_bus_track_new</span>(3)</span></a>,
+    for more information about the functions available.</p></div><div class="refsect1"><a name="id-1.6"></a><h2 id="Notes">Notes<a class="headerlink" title="Permalink to this headline" href="#Notes">¶</a></h2><p><a name="pkgconfig-text"></a>These APIs are implemented as a shared
+  library, which can be compiled and linked to with the
+  <code class="constant">libsystemd</code> <a href="http://linux.die.net/man/1/pkg-config"><span class="citerefentry"><span class="refentrytitle">pkg-config</span>(1)</span></a>
+  file.</p></div><div class="refsect1"><a name="id-1.7"></a><h2 id="See Also">See Also<a class="headerlink" title="Permalink to this headline" href="#See%20Also">¶</a></h2><p>
+      <a href="systemd.html#"><span class="citerefentry"><span class="refentrytitle">systemd</span>(1)</span></a>,
+      <a href="sd-event.html#"><span class="citerefentry"><span class="refentrytitle">sd-event</span>(3)</span></a>,
+      <a href="busctl.html#"><span class="citerefentry"><span class="refentrytitle">busctl</span>(1)</span></a>,
+      <a href="http://man7.org/linux/man-pages/man1/dbus-daemon.1.html"><span class="citerefentry"><span class="refentrytitle">dbus-daemon</span>(1)</span></a>,
+      <a href="http://man7.org/linux/man-pages/man1/dbus-send.1.html"><span class="citerefentry"><span class="refentrytitle">dbus-send</span>(1)</span></a>
+    </p></div></div></body></html>

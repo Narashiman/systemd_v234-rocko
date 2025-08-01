@@ -1,0 +1,88 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><title>systemd-coredump</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><style>
+    a.headerlink {
+      color: #c60f0f;
+      font-size: 0.8em;
+      padding: 0 4px 0 4px;
+      text-decoration: none;
+      visibility: hidden;
+    }
+
+    a.headerlink:hover {
+      background-color: #c60f0f;
+      color: white;
+    }
+
+    h1:hover > a.headerlink, h2:hover > a.headerlink, h3:hover > a.headerlink, dt:hover > a.headerlink {
+      visibility: visible;
+    }
+  </style><a href="index.html">Index </a>·
+  <a href="systemd.directives.html">Directives </a><span style="float:right">systemd 234</span><hr><div class="refentry"><a name="systemd-coredump"></a><div class="titlepage"></div><div class="refnamediv"><h2>Name</h2><p>systemd-coredump, systemd-coredump.socket, systemd-coredump@.service — Acquire, save and process core dumps</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><p><code class="filename">/usr/lib/systemd/systemd-coredump</code></p><p><code class="filename">/usr/lib/systemd/systemd-coredump</code> <code class="option">--backtrace</code></p><p><code class="filename">systemd-coredump@.service</code></p><p><code class="filename">systemd-coredump.socket</code></p></div><div class="refsect1"><a name="id-1.5"></a><h2 id="Description">Description<a class="headerlink" title="Permalink to this headline" href="#Description">¶</a></h2><p><code class="filename">systemd-coredump@.service</code> is a system service that can acquire core
+    dumps from the kernel and handle them in various ways. The <span class="command"><strong>systemd-coredump</strong></span>
+    executable does the actual work. It is invoked twice: once as the handler by the kernel, and the
+    second time in the <code class="filename">systemd-coredump@.service</code> to actually write the data to
+    the journal.</p><p>When the kernel invokes <span class="command"><strong>systemd-coredump</strong></span> to handle a core dump, it runs
+    in privileged mode, and will connect to the socket created by the
+    <code class="filename">systemd-coredump.socket</code> unit, which in turn will spawn an unprivileged
+    <code class="filename">systemd-coredump@.service</code> instance to process the core dump. Hence
+    <code class="filename">systemd-coredump.socket</code> and <code class="filename">systemd-coredump@.service</code>
+    are helper units which do the actual processing of core dumps and are subject to normal service
+    management.</p><p>Core dumps can be written to the journal or saved as a file. Once saved they can be retrieved
+    for further processing, for example in
+    <a href="http://man7.org/linux/man-pages/man1/gdb.1.html"><span class="citerefentry"><span class="refentrytitle">gdb</span>(1)</span></a>.
+    </p><p>By default, <span class="command"><strong>systemd-coredump</strong></span> will log the core dump including a backtrace
+    if possible to the journal and store the core dump itself in an external file in
+    <code class="filename">/var/lib/systemd/coredump</code>.</p><p>The behavior of a specific program upon reception of a signal is governed by a few
+    factors which are described in detail in
+    <a href="http://man7.org/linux/man-pages/man5/core.5.html"><span class="citerefentry"><span class="refentrytitle">core</span>(5)</span></a>.
+    In particular, the core dump will only be processed when the related resource limits are sufficient.
+    </p><p>It is also possible to invoke <span class="command"><strong>systemd-coredump</strong></span> with
+    <code class="option">--backtrace</code> option. In this case, <span class="command"><strong>systemd-coredump</strong></span> expects
+    a journal entry in the journal
+    <a class="ulink" href="https://www.freedesktop.org/wiki/Software/systemd/export" target="_top">Journal Export Format</a>
+    on standard input. The entry should contain a <code class="varname">MESSAGE=</code> field and any additional
+    metadata fields the caller deems reasonable. <span class="command"><strong>systemd-coredump</strong></span> will append
+    additional metadata fields in the same way it does for core dumps received from the kernel. In
+    this mode, no core dump is stored in the journal.</p></div><div class="refsect1"><a name="id-1.6"></a><h2 id="Configuration">Configuration<a class="headerlink" title="Permalink to this headline" href="#Configuration">¶</a></h2><p>For programs started by <span class="command"><strong>systemd</strong></span> process resource limits can be set by directive
+    <code class="varname">LimitCore=</code>, see
+    <a href="systemd.exec.html#"><span class="citerefentry"><span class="refentrytitle">systemd.exec</span>(5)</span></a>.
+    </p><p>In order to be used by the kernel to handle core dumps,
+    <span class="command"><strong>systemd-coredump</strong></span> must be configured in
+    <a href="http://man7.org/linux/man-pages/man8/sysctl.8.html"><span class="citerefentry"><span class="refentrytitle">sysctl</span>(8)</span></a>
+    parameter <code class="varname">kernel.core_pattern</code>. The syntax of this parameter is explained in
+    <a href="http://man7.org/linux/man-pages/man5/core.5.html"><span class="citerefentry"><span class="refentrytitle">core</span>(5)</span></a>.
+    Systemd installs the file <code class="filename">/usr/lib/sysctl.d/50-coredump.conf</code> which configures
+    <code class="varname">kernel.core_pattern</code> accordingly. This file may be masked or overridden to use a different
+    setting following normal
+    <a href="sysctl.d.html#"><span class="citerefentry"><span class="refentrytitle">sysctl.d</span>(5)</span></a>
+    rules. If the sysctl configuration is modified, it must be updated in the kernel before it
+    takes effect, see
+    <a href="http://man7.org/linux/man-pages/man8/sysctl.8.html"><span class="citerefentry"><span class="refentrytitle">sysctl</span>(8)</span></a>
+    and
+    <a href="systemd-sysctl.html#"><span class="citerefentry"><span class="refentrytitle">systemd-sysctl</span>(8)</span></a>.
+    </p><p>In order to by used in the <code class="option">--backtrace</code> mode, an appropriate backtrace
+    handler must be installed on the sender side. For example, in case of
+    <a href="http://linux.die.net/man/1/python"><span class="citerefentry"><span class="refentrytitle">python</span>(1)</span></a>, this
+    means a <code class="varname">sys.excepthook</code> must installed, see
+    <a class="ulink" href="https://github.com/keszybz/systemd-coredump-python" target="_top">systemd-coredump-python</a>.
+    </p><p>The behavior of <span class="command"><strong>systemd-coredump</strong></span> itself is configured through the configuration file
+    <code class="filename">/etc/systemd/coredump.conf</code> and corresponding snippets
+    <code class="filename">/etc/systemd/coredump.conf.d/*.conf</code>, see
+    <a href="coredump.conf.html#"><span class="citerefentry"><span class="refentrytitle">coredump.conf</span>(5)</span></a>. A new
+    instance of <span class="command"><strong>systemd-coredump</strong></span> is invoked upon receiving every core dump. Therefore, changes
+    in these files will take effect the next time a core dump is received.</p><p>Resources used by core dump files are restricted in two ways. Parameters like maximum size of acquired
+    core dumps and files can be set in files <code class="filename">/etc/systemd/coredump.conf</code> and snippets mentioned
+    above. In addition the storage time of core dump files is restricted by <span class="command"><strong>systemd-tmpfiles</strong></span>,
+    corresponding settings are by default in <code class="filename">/usr/lib/tmpfiles.d/systemd.conf</code>.</p></div><div class="refsect1"><a name="id-1.7"></a><h2 id="Usage">Usage<a class="headerlink" title="Permalink to this headline" href="#Usage">¶</a></h2><p>Data stored in the journal can be viewed with
+    <a href="journalctl.html#"><span class="citerefentry"><span class="refentrytitle">journalctl</span>(1)</span></a>
+    as usual.
+    <a href="coredumpctl.html#"><span class="citerefentry"><span class="refentrytitle">coredumpctl</span>(1)</span></a>
+    can be used to retrieve saved core dumps independent of their location, to display information and to process
+    them e.g. by passing to the GNU debugger (gdb).</p></div><div class="refsect1"><a name="id-1.8"></a><h2 id="See Also">See Also<a class="headerlink" title="Permalink to this headline" href="#See%20Also">¶</a></h2><p>
+      <a href="coredump.conf.html#"><span class="citerefentry"><span class="refentrytitle">coredump.conf</span>(5)</span></a>,
+      <a href="coredumpctl.html#"><span class="citerefentry"><span class="refentrytitle">coredumpctl</span>(1)</span></a>,
+      <a href="systemd-journald.service.html#"><span class="citerefentry"><span class="refentrytitle">systemd-journald.service</span>(8)</span></a>,
+      <a href="systemd-tmpfiles.html#"><span class="citerefentry"><span class="refentrytitle">systemd-tmpfiles</span>(8)</span></a>,
+      <a href="http://man7.org/linux/man-pages/man5/core.5.html"><span class="citerefentry"><span class="refentrytitle">core</span>(5)</span></a>,
+      <a href="sysctl.d.html#"><span class="citerefentry"><span class="refentrytitle">sysctl.d</span>(5)</span></a>,
+      <a href="systemd-sysctl.service.html#"><span class="citerefentry"><span class="refentrytitle">systemd-sysctl.service</span>(8)</span></a>.
+    </p></div></div></body></html>
