@@ -1,0 +1,524 @@
+--- Starting bitbake server pid 1797653 at 2025-08-02 01:05:10.459247 ---
+Started bitbake server pid 1797653
+DEBUG: Found bblayers.conf (/home/user/yocto/RZ/rzg2-m-rocko/conf/bblayers.conf)
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/meta
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/meta-poky
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/meta-yocto-bsp
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-gplv2
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-rzg2
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/../meta-rzg2/conf/layer.conf:1: including ../include/cip-control.inc
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-linaro/meta-linaro-toolchain
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-linaro/meta-optee
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-openembedded/meta-oe
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-openembedded/meta-networking
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-openembedded/meta-filesystems
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-openembedded/meta-python
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-openembedded/meta-multimedia
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-qt5
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-beacon-common
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-beacon-rzg
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-laird-cp
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-virtualization
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/../meta-virtualization/conf/layer.conf:21: including conf/distro/include/virt_security_flags.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:741: including conf/abi_version.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:742: including conf/site.conf
+DEBUG: CONF file 'conf/site.conf' not found
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:743: including conf/auto.conf
+DEBUG: CONF file 'conf/auto.conf' not found
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:744: including conf/local.conf
+DEBUG: CONF /home/user/yocto/RZ/rzg2-m-rocko/conf/local.conf:347: including conf/multilib.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:745: including conf/multiconfig/default.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:746: including conf/machine/beacon-rzg2m.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/../meta-beacon-rzg/conf/machine/beacon-rzg2m.conf:9: including conf/machine/include/r8a774a1.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/../meta-rzg2/conf/machine/include/r8a774a1.inc:2: including conf/machine/include/soc-family.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/../meta-beacon-rzg/conf/machine/beacon-rzg2m.conf:10: including conf/machine/include/tune-cortexa57-cortexa53.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/../meta-rzg2/conf/machine/include/tune-cortexa57-cortexa53.inc:2: including conf/machine/include/arm/arch-armv8.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv8.inc:1: including conf/machine/include/arm/arch-arm64.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-arm64.inc:3: including conf/machine/include/arm/arch-armv7ve.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv7ve.inc:8: including conf/machine/include/arm/arch-armv7a.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv7a.inc:8: including conf/machine/include/arm/arch-armv6.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv6.inc:8: including conf/machine/include/arm/arch-armv5-dsp.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv5-dsp.inc:4: including conf/machine/include/arm/arch-armv5.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv5.inc:8: including conf/machine/include/arm/arch-armv4.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv4.inc:15: including conf/machine/include/arm/arch-arm.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv4.inc:16: including conf/machine/include/arm/feature-arm-thumb.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv5.inc:9: including conf/machine/include/arm/feature-arm-vfp.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv7a.inc:9: including conf/machine/include/arm/feature-arm-neon.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:747: including conf/machine-sdk/x86_64.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:748: including conf/distro/poky.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta-poky/conf/distro/poky.conf:101: including conf/distro/include/poky-world-exclude.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta-poky/conf/distro/poky.conf:102: including conf/distro/include/no-static-libs.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta-poky/conf/distro/poky.conf:103: including conf/distro/include/yocto-uninative.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:749: including conf/distro/defaultsetup.conf
+Entering server connection loop
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/defaultsetup.conf:1: including conf/distro/include/default-providers.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/defaultsetup.conf:2: including conf/distro/include/default-versions.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/defaultsetup.conf:3: including conf/distro/include/default-distrovars.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/defaultsetup.conf:4: including conf/distro/include/world-broken.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/defaultsetup.conf:7: including conf/distro/include/tcmode-default.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/include/tcmode-default.inc:71: including conf/distro/include/as-needed.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/defaultsetup.conf:10: including conf/distro/include/tclibc-glibc.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/defaultsetup.conf:12: including conf/distro/include/uninative-flags.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:750: including conf/documentation.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:751: including conf/licenses.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:752: including conf/sanity.conf
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/patch.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass:4)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/terminal.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/patch.bbclass:11)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/staging.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass:5)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/mirrors.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass:7)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/utils.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass:8)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/utility-tasks.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass:9)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/metadata_scm.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass:10)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/logging.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass:11)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/../meta-virtualization/classes/sanity-meta-virt.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/multilib_global.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta-poky/classes/poky-sanity.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/uninative.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/package_rpm.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/package.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/package_rpm.bbclass:1)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/packagedata.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/package.bbclass:41)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/chrpath.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/package.bbclass:42)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/insane.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/package.bbclass:45)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/buildstats.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/image-mklibs.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/linuxloader.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/image-mklibs.bbclass:5)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/image-prelink.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/debian.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/devshell.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/sstate.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/license.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/remove-libtool.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/blacklist.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/sanity.bbclass (from configuration INHERITs:0)
+DEBUG: Clearing SRCREV cache due to cache policy of: clear
+DEBUG: Using cache in '/home/user/yocto/RZ/rzg2-m-rocko/cache/local_file_checksum_cache.dat'
+DEBUG: Using cache in '/home/user/yocto/RZ/rzg2-m-rocko/cache/bb_codeparser.dat'
+DEBUG: Enabling uninative
+Accepting [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Connecting Client
+Running command ['setFeatures', [2]]
+Running command ['updateConfig', {'abort': True, 'force': False, 'invalidate_stamp': None, 'verbose': False, 'debug': 0, 'dry_run': False, 'dump_signatures': [], 'debug_domains': [], 'extra_assume_provided': [], 'profile': False, 'prefile': [], 'postfile': [], 'server_timeout': None}, {'PWD': '/home/user/yocto/ws/systemd-repo', 'HOME': '/home/user', 'BBPATH': '/home/user/yocto/RZ/rzg2-m-rocko', 'BB_ENV_EXTRAWHITE': 'ALL_PROXY BBPATH_EXTRA BB_NO_NETWORK BB_NUMBER_THREADS BB_SETSCENE_ENFORCE BB_SRCREV_POLICY DISTRO FTPS_PROXY FTP_PROXY GIT_PROXY_COMMAND HTTPS_PROXY HTTP_PROXY MACHINE NO_PROXY PARALLEL_MAKE SCREENDIR SDKMACHINE SOCKS5_PASSWD SOCKS5_USER SSH_AGENT_PID SSH_AUTH_SOCK STAMPS_DIR TCLIBC TCMODE all_proxy ftp_proxy ftps_proxy http_proxy https_proxy no_proxy ', 'TERM': 'xterm-256color', 'PATH': '/home/user/yocto/RZ/sources/poky/scripts:/home/user/yocto/RZ/sources/poky/bitbake/bin:/home/user/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin', 'LC_ALL': 'en_US.UTF-8', 'LS_COLORS': 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.Z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:', 'LESSCLOSE': '/usr/bin/lesspipe %s %s', 'LANG': 'en_US.UTF-8', 'TZ': 'Asia/Kolkata', 'HOSTNAME': '0a2e48efed08', 'OLDPWD': '/home/user/yocto/RZ/rzg2-m-rocko', 'BUILDDIR': '/home/user/yocto/RZ/rzg2-m-rocko', 'SHLVL': '1', 'LESSOPEN': '| /usr/bin/lesspipe %s', '_': '/home/user/yocto/RZ/sources/poky/bitbake/bin/bitbake'}, ['/home/user/yocto/RZ/sources/poky/bitbake/bin/bitbake', 'systemd']]
+Running command ['getVariable', 'BBINCLUDELOGS']
+Running command ['getVariable', 'BBINCLUDELOGS_LINES']
+Running command ['getSetVariable', 'BB_CONSOLELOG']
+Running command ['getUIHandlerNum']
+Running command ['setEventMask', 1, 20, {}, ['bb.runqueue.runQueueExitWait', 'bb.event.LogExecTTY', 'logging.LogRecord', 'bb.build.TaskFailed', 'bb.build.TaskBase', 'bb.event.ParseStarted', 'bb.event.ParseProgress', 'bb.event.ParseCompleted', 'bb.event.CacheLoadStarted', 'bb.event.CacheLoadProgress', 'bb.event.CacheLoadCompleted', 'bb.command.CommandFailed', 'bb.command.CommandExit', 'bb.command.CommandCompleted', 'bb.cooker.CookerExit', 'bb.event.MultipleProviders', 'bb.event.NoProvider', 'bb.runqueue.sceneQueueTaskStarted', 'bb.runqueue.runQueueTaskStarted', 'bb.runqueue.runQueueTaskFailed', 'bb.runqueue.sceneQueueTaskFailed', 'bb.event.BuildBase', 'bb.build.TaskStarted', 'bb.build.TaskSucceeded', 'bb.build.TaskFailedSilent', 'bb.build.TaskProgress', 'bb.event.ProcessStarted', 'bb.event.ProcessProgress', 'bb.event.ProcessFinished']]
+Running command ['getVariable', 'BB_DEFAULT_TASK']
+Running command ['setConfig', 'cmd', 'build']
+Running command ['buildTargets', ['systemd'], 'build']
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Dropping connection attempt as we have a UI [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Disconnecting Client
+Process ProcessServer-1:
+Traceback (most recent call last):
+  File "/home/user/yocto/RZ/sources/poky/bitbake/lib/bb/server/process.py", line 199, in main
+    command = self.command_channel.get()
+  File "/home/user/yocto/RZ/sources/poky/bitbake/lib/bb/server/process.py", line 595, in get
+    res = self.reader.recv_bytes()
+  File "/usr/lib/python3.6/multiprocessing/connection.py", line 216, in recv_bytes
+    buf = self._recv_bytes(maxlength)
+  File "/usr/lib/python3.6/multiprocessing/connection.py", line 407, in _recv_bytes
+    buf = self._recv(4)
+  File "/usr/lib/python3.6/multiprocessing/connection.py", line 383, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.6/multiprocessing/process.py", line 258, in _bootstrap
+    self.run()
+  File "/home/user/yocto/RZ/sources/poky/bitbake/lib/bb/server/process.py", line 123, in run
+    ret = self.main()
+  File "/home/user/yocto/RZ/sources/poky/bitbake/lib/bb/server/process.py", line 203, in main
+    disconnect_client(self, fds)
+  File "/home/user/yocto/RZ/sources/poky/bitbake/lib/bb/server/process.py", line 144, in disconnect_client
+    fds.remove(self.controllersock)
+ValueError: list.remove(x): x not in list
+--- Starting bitbake server pid 2010552 at 2025-08-02 01:15:45.102231 ---
+Started bitbake server pid 2010552
+DEBUG: Found bblayers.conf (/home/user/yocto/RZ/rzg2-m-rocko/conf/bblayers.conf)
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/meta
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/meta-poky
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/meta-yocto-bsp
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-gplv2
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-rzg2
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/../meta-rzg2/conf/layer.conf:1: including ../include/cip-control.inc
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-linaro/meta-linaro-toolchain
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-linaro/meta-optee
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-openembedded/meta-oe
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-openembedded/meta-networking
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-openembedded/meta-filesystems
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-openembedded/meta-python
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-openembedded/meta-multimedia
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-qt5
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-beacon-common
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-beacon-rzg
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-laird-cp
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-virtualization
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/../meta-virtualization/conf/layer.conf:21: including conf/distro/include/virt_security_flags.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:741: including conf/abi_version.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:742: including conf/site.conf
+DEBUG: CONF file 'conf/site.conf' not found
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:743: including conf/auto.conf
+DEBUG: CONF file 'conf/auto.conf' not found
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:744: including conf/local.conf
+DEBUG: CONF /home/user/yocto/RZ/rzg2-m-rocko/conf/local.conf:347: including conf/multilib.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:745: including conf/multiconfig/default.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:746: including conf/machine/beacon-rzg2m.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/../meta-beacon-rzg/conf/machine/beacon-rzg2m.conf:9: including conf/machine/include/r8a774a1.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/../meta-rzg2/conf/machine/include/r8a774a1.inc:2: including conf/machine/include/soc-family.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/../meta-beacon-rzg/conf/machine/beacon-rzg2m.conf:10: including conf/machine/include/tune-cortexa57-cortexa53.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/../meta-rzg2/conf/machine/include/tune-cortexa57-cortexa53.inc:2: including conf/machine/include/arm/arch-armv8.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv8.inc:1: including conf/machine/include/arm/arch-arm64.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-arm64.inc:3: including conf/machine/include/arm/arch-armv7ve.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv7ve.inc:8: including conf/machine/include/arm/arch-armv7a.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv7a.inc:8: including conf/machine/include/arm/arch-armv6.inc
+Entering server connection loop
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv6.inc:8: including conf/machine/include/arm/arch-armv5-dsp.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv5-dsp.inc:4: including conf/machine/include/arm/arch-armv5.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv5.inc:8: including conf/machine/include/arm/arch-armv4.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv4.inc:15: including conf/machine/include/arm/arch-arm.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv4.inc:16: including conf/machine/include/arm/feature-arm-thumb.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv5.inc:9: including conf/machine/include/arm/feature-arm-vfp.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv7a.inc:9: including conf/machine/include/arm/feature-arm-neon.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:747: including conf/machine-sdk/x86_64.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:748: including conf/distro/poky.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta-poky/conf/distro/poky.conf:101: including conf/distro/include/poky-world-exclude.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta-poky/conf/distro/poky.conf:102: including conf/distro/include/no-static-libs.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta-poky/conf/distro/poky.conf:103: including conf/distro/include/yocto-uninative.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:749: including conf/distro/defaultsetup.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/defaultsetup.conf:1: including conf/distro/include/default-providers.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/defaultsetup.conf:2: including conf/distro/include/default-versions.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/defaultsetup.conf:3: including conf/distro/include/default-distrovars.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/defaultsetup.conf:4: including conf/distro/include/world-broken.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/defaultsetup.conf:7: including conf/distro/include/tcmode-default.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/include/tcmode-default.inc:71: including conf/distro/include/as-needed.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/defaultsetup.conf:10: including conf/distro/include/tclibc-glibc.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/defaultsetup.conf:12: including conf/distro/include/uninative-flags.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:750: including conf/documentation.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:751: including conf/licenses.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:752: including conf/sanity.conf
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/patch.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass:4)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/terminal.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/patch.bbclass:11)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/staging.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass:5)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/mirrors.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass:7)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/utils.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass:8)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/utility-tasks.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass:9)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/metadata_scm.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass:10)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/logging.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass:11)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/../meta-virtualization/classes/sanity-meta-virt.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/multilib_global.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta-poky/classes/poky-sanity.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/uninative.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/package_rpm.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/package.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/package_rpm.bbclass:1)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/packagedata.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/package.bbclass:41)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/chrpath.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/package.bbclass:42)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/insane.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/package.bbclass:45)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/buildstats.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/image-mklibs.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/linuxloader.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/image-mklibs.bbclass:5)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/image-prelink.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/debian.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/devshell.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/sstate.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/license.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/remove-libtool.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/blacklist.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/sanity.bbclass (from configuration INHERITs:0)
+DEBUG: Clearing SRCREV cache due to cache policy of: clear
+DEBUG: Using cache in '/home/user/yocto/RZ/rzg2-m-rocko/cache/local_file_checksum_cache.dat'
+DEBUG: Using cache in '/home/user/yocto/RZ/rzg2-m-rocko/cache/bb_codeparser.dat'
+DEBUG: Enabling uninative
+Accepting [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Connecting Client
+Running command ['setFeatures', [2]]
+Running command ['updateConfig', {'abort': True, 'force': False, 'invalidate_stamp': None, 'verbose': False, 'debug': 0, 'dry_run': False, 'dump_signatures': [], 'debug_domains': [], 'extra_assume_provided': [], 'profile': False, 'prefile': [], 'postfile': [], 'server_timeout': None}, {'PWD': '/home/user/yocto/ws/systemd-repo', 'HOME': '/home/user', 'BBPATH': '/home/user/yocto/RZ/rzg2-m-rocko', 'BB_ENV_EXTRAWHITE': 'ALL_PROXY BBPATH_EXTRA BB_NO_NETWORK BB_NUMBER_THREADS BB_SETSCENE_ENFORCE BB_SRCREV_POLICY DISTRO FTPS_PROXY FTP_PROXY GIT_PROXY_COMMAND HTTPS_PROXY HTTP_PROXY MACHINE NO_PROXY PARALLEL_MAKE SCREENDIR SDKMACHINE SOCKS5_PASSWD SOCKS5_USER SSH_AGENT_PID SSH_AUTH_SOCK STAMPS_DIR TCLIBC TCMODE all_proxy ftp_proxy ftps_proxy http_proxy https_proxy no_proxy ', 'TERM': 'xterm-256color', 'PATH': '/home/user/yocto/RZ/sources/poky/scripts:/home/user/yocto/RZ/sources/poky/bitbake/bin:/home/user/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin', 'LC_ALL': 'en_US.UTF-8', 'LS_COLORS': 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.Z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:', 'LESSCLOSE': '/usr/bin/lesspipe %s %s', 'LANG': 'en_US.UTF-8', 'TZ': 'Asia/Kolkata', 'HOSTNAME': '0a2e48efed08', 'OLDPWD': '/home/user/yocto/RZ/rzg2-m-rocko', 'BUILDDIR': '/home/user/yocto/RZ/rzg2-m-rocko', 'SHLVL': '1', 'LESSOPEN': '| /usr/bin/lesspipe %s', '_': '/home/user/yocto/RZ/sources/poky/bitbake/bin/bitbake'}, ['/home/user/yocto/RZ/sources/poky/bitbake/bin/bitbake', 'core-image-hmi']]
+Running command ['getVariable', 'BBINCLUDELOGS']
+Running command ['getVariable', 'BBINCLUDELOGS_LINES']
+Running command ['getSetVariable', 'BB_CONSOLELOG']
+Running command ['getUIHandlerNum']
+Running command ['setEventMask', 1, 20, {}, ['bb.runqueue.runQueueExitWait', 'bb.event.LogExecTTY', 'logging.LogRecord', 'bb.build.TaskFailed', 'bb.build.TaskBase', 'bb.event.ParseStarted', 'bb.event.ParseProgress', 'bb.event.ParseCompleted', 'bb.event.CacheLoadStarted', 'bb.event.CacheLoadProgress', 'bb.event.CacheLoadCompleted', 'bb.command.CommandFailed', 'bb.command.CommandExit', 'bb.command.CommandCompleted', 'bb.cooker.CookerExit', 'bb.event.MultipleProviders', 'bb.event.NoProvider', 'bb.runqueue.sceneQueueTaskStarted', 'bb.runqueue.runQueueTaskStarted', 'bb.runqueue.runQueueTaskFailed', 'bb.runqueue.sceneQueueTaskFailed', 'bb.event.BuildBase', 'bb.build.TaskStarted', 'bb.build.TaskSucceeded', 'bb.build.TaskFailedSilent', 'bb.build.TaskProgress', 'bb.event.ProcessStarted', 'bb.event.ProcessProgress', 'bb.event.ProcessFinished']]
+Running command ['getVariable', 'BB_DEFAULT_TASK']
+Running command ['setConfig', 'cmd', 'build']
+Running command ['buildTargets', ['core-image-hmi'], 'build']
+Connecting Client
+Disconnecting Client
+No timeout, exiting.
+Exiting
+--- Starting bitbake server pid 2439160 at 2025-08-02 01:49:57.719029 ---
+Started bitbake server pid 2439160
+DEBUG: Found bblayers.conf (/home/user/yocto/RZ/rzg2-m-rocko/conf/bblayers.conf)
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/meta
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/meta-poky
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/meta-yocto-bsp
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-gplv2
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-rzg2
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/../meta-rzg2/conf/layer.conf:1: including ../include/cip-control.inc
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-linaro/meta-linaro-toolchain
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-linaro/meta-optee
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-openembedded/meta-oe
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-openembedded/meta-networking
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-openembedded/meta-filesystems
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-openembedded/meta-python
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-openembedded/meta-multimedia
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-qt5
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-beacon-common
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-beacon-rzg
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-laird-cp
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-virtualization
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/../meta-virtualization/conf/layer.conf:21: including conf/distro/include/virt_security_flags.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:741: including conf/abi_version.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:742: including conf/site.conf
+DEBUG: CONF file 'conf/site.conf' not found
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:743: including conf/auto.conf
+DEBUG: CONF file 'conf/auto.conf' not found
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:744: including conf/local.conf
+DEBUG: CONF /home/user/yocto/RZ/rzg2-m-rocko/conf/local.conf:347: including conf/multilib.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:745: including conf/multiconfig/default.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:746: including conf/machine/beacon-rzg2m.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/../meta-beacon-rzg/conf/machine/beacon-rzg2m.conf:9: including conf/machine/include/r8a774a1.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/../meta-rzg2/conf/machine/include/r8a774a1.inc:2: including conf/machine/include/soc-family.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/../meta-beacon-rzg/conf/machine/beacon-rzg2m.conf:10: including conf/machine/include/tune-cortexa57-cortexa53.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/../meta-rzg2/conf/machine/include/tune-cortexa57-cortexa53.inc:2: including conf/machine/include/arm/arch-armv8.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv8.inc:1: including conf/machine/include/arm/arch-arm64.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-arm64.inc:3: including conf/machine/include/arm/arch-armv7ve.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv7ve.inc:8: including conf/machine/include/arm/arch-armv7a.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv7a.inc:8: including conf/machine/include/arm/arch-armv6.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv6.inc:8: including conf/machine/include/arm/arch-armv5-dsp.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv5-dsp.inc:4: including conf/machine/include/arm/arch-armv5.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv5.inc:8: including conf/machine/include/arm/arch-armv4.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv4.inc:15: including conf/machine/include/arm/arch-arm.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv4.inc:16: including conf/machine/include/arm/feature-arm-thumb.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv5.inc:9: including conf/machine/include/arm/feature-arm-vfp.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv7a.inc:9: including conf/machine/include/arm/feature-arm-neon.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:747: including conf/machine-sdk/x86_64.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:748: including conf/distro/poky.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta-poky/conf/distro/poky.conf:101: including conf/distro/include/poky-world-exclude.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta-poky/conf/distro/poky.conf:102: including conf/distro/include/no-static-libs.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta-poky/conf/distro/poky.conf:103: including conf/distro/include/yocto-uninative.inc
+Entering server connection loop
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:749: including conf/distro/defaultsetup.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/defaultsetup.conf:1: including conf/distro/include/default-providers.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/defaultsetup.conf:2: including conf/distro/include/default-versions.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/defaultsetup.conf:3: including conf/distro/include/default-distrovars.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/defaultsetup.conf:4: including conf/distro/include/world-broken.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/defaultsetup.conf:7: including conf/distro/include/tcmode-default.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/include/tcmode-default.inc:71: including conf/distro/include/as-needed.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/defaultsetup.conf:10: including conf/distro/include/tclibc-glibc.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/defaultsetup.conf:12: including conf/distro/include/uninative-flags.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:750: including conf/documentation.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:751: including conf/licenses.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:752: including conf/sanity.conf
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/patch.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass:4)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/terminal.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/patch.bbclass:11)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/staging.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass:5)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/mirrors.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass:7)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/utils.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass:8)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/utility-tasks.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass:9)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/metadata_scm.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass:10)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/logging.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass:11)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/../meta-virtualization/classes/sanity-meta-virt.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/multilib_global.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta-poky/classes/poky-sanity.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/uninative.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/package_rpm.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/package.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/package_rpm.bbclass:1)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/packagedata.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/package.bbclass:41)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/chrpath.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/package.bbclass:42)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/insane.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/package.bbclass:45)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/buildstats.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/image-mklibs.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/linuxloader.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/image-mklibs.bbclass:5)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/image-prelink.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/debian.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/devshell.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/sstate.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/license.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/remove-libtool.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/blacklist.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/sanity.bbclass (from configuration INHERITs:0)
+DEBUG: Clearing SRCREV cache due to cache policy of: clear
+DEBUG: Using cache in '/home/user/yocto/RZ/rzg2-m-rocko/cache/local_file_checksum_cache.dat'
+DEBUG: Using cache in '/home/user/yocto/RZ/rzg2-m-rocko/cache/bb_codeparser.dat'
+DEBUG: Enabling uninative
+Accepting [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Connecting Client
+Running command ['setFeatures', [2]]
+Running command ['updateConfig', {'abort': True, 'force': False, 'invalidate_stamp': None, 'verbose': False, 'debug': 0, 'dry_run': False, 'dump_signatures': [], 'debug_domains': [], 'extra_assume_provided': [], 'profile': False, 'prefile': [], 'postfile': [], 'server_timeout': None}, {'PWD': '/home/user/yocto/ws/systemd-repo', 'HOME': '/home/user', 'BBPATH': '/home/user/yocto/RZ/rzg2-m-rocko', 'BB_ENV_EXTRAWHITE': 'ALL_PROXY BBPATH_EXTRA BB_NO_NETWORK BB_NUMBER_THREADS BB_SETSCENE_ENFORCE BB_SRCREV_POLICY DISTRO FTPS_PROXY FTP_PROXY GIT_PROXY_COMMAND HTTPS_PROXY HTTP_PROXY MACHINE NO_PROXY PARALLEL_MAKE SCREENDIR SDKMACHINE SOCKS5_PASSWD SOCKS5_USER SSH_AGENT_PID SSH_AUTH_SOCK STAMPS_DIR TCLIBC TCMODE all_proxy ftp_proxy ftps_proxy http_proxy https_proxy no_proxy ', 'TERM': 'xterm-256color', 'PATH': '/home/user/yocto/RZ/sources/poky/scripts:/home/user/yocto/RZ/sources/poky/bitbake/bin:/home/user/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin', 'LC_ALL': 'en_US.UTF-8', 'LS_COLORS': 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.Z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:', 'LESSCLOSE': '/usr/bin/lesspipe %s %s', 'LANG': 'en_US.UTF-8', 'TZ': 'Asia/Kolkata', 'HOSTNAME': '0a2e48efed08', 'OLDPWD': '/home/user/yocto/RZ/rzg2-m-rocko', 'BUILDDIR': '/home/user/yocto/RZ/rzg2-m-rocko', 'SHLVL': '1', 'LESSOPEN': '| /usr/bin/lesspipe %s', '_': '/home/user/yocto/RZ/sources/poky/bitbake/bin/bitbake'}, ['/home/user/yocto/RZ/sources/poky/bitbake/bin/bitbake', 'core-image-hmi']]
+Running command ['getVariable', 'BBINCLUDELOGS']
+Running command ['getVariable', 'BBINCLUDELOGS_LINES']
+Running command ['getSetVariable', 'BB_CONSOLELOG']
+Running command ['getUIHandlerNum']
+Running command ['setEventMask', 1, 20, {}, ['bb.runqueue.runQueueExitWait', 'bb.event.LogExecTTY', 'logging.LogRecord', 'bb.build.TaskFailed', 'bb.build.TaskBase', 'bb.event.ParseStarted', 'bb.event.ParseProgress', 'bb.event.ParseCompleted', 'bb.event.CacheLoadStarted', 'bb.event.CacheLoadProgress', 'bb.event.CacheLoadCompleted', 'bb.command.CommandFailed', 'bb.command.CommandExit', 'bb.command.CommandCompleted', 'bb.cooker.CookerExit', 'bb.event.MultipleProviders', 'bb.event.NoProvider', 'bb.runqueue.sceneQueueTaskStarted', 'bb.runqueue.runQueueTaskStarted', 'bb.runqueue.runQueueTaskFailed', 'bb.runqueue.sceneQueueTaskFailed', 'bb.event.BuildBase', 'bb.build.TaskStarted', 'bb.build.TaskSucceeded', 'bb.build.TaskFailedSilent', 'bb.build.TaskProgress', 'bb.event.ProcessStarted', 'bb.event.ProcessProgress', 'bb.event.ProcessFinished']]
+Running command ['getVariable', 'BB_DEFAULT_TASK']
+Running command ['setConfig', 'cmd', 'build']
+Running command ['buildTargets', ['core-image-hmi'], 'build']
+Connecting Client
+Disconnecting Client
+No timeout, exiting.
+Exiting
+--- Starting bitbake server pid 3247138 at 2025-08-02 03:16:37.690505 ---
+Started bitbake server pid 3247138
+DEBUG: Found bblayers.conf (/home/user/yocto/RZ/rzg2-m-rocko/conf/bblayers.conf)
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/meta
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/meta-poky
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/meta-yocto-bsp
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-gplv2
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-rzg2
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/../meta-rzg2/conf/layer.conf:1: including ../include/cip-control.inc
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-linaro/meta-linaro-toolchain
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-linaro/meta-optee
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-openembedded/meta-oe
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-openembedded/meta-networking
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-openembedded/meta-filesystems
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-openembedded/meta-python
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-openembedded/meta-multimedia
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-qt5
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-beacon-common
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-beacon-rzg
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-laird-cp
+DEBUG: Adding layer /home/user/yocto/RZ/sources/poky/../meta-virtualization
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/../meta-virtualization/conf/layer.conf:21: including conf/distro/include/virt_security_flags.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:741: including conf/abi_version.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:742: including conf/site.conf
+DEBUG: CONF file 'conf/site.conf' not found
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:743: including conf/auto.conf
+DEBUG: CONF file 'conf/auto.conf' not found
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:744: including conf/local.conf
+DEBUG: CONF /home/user/yocto/RZ/rzg2-m-rocko/conf/local.conf:347: including conf/multilib.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:745: including conf/multiconfig/default.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:746: including conf/machine/beacon-rzg2m.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/../meta-beacon-rzg/conf/machine/beacon-rzg2m.conf:9: including conf/machine/include/r8a774a1.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/../meta-rzg2/conf/machine/include/r8a774a1.inc:2: including conf/machine/include/soc-family.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/../meta-beacon-rzg/conf/machine/beacon-rzg2m.conf:10: including conf/machine/include/tune-cortexa57-cortexa53.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/../meta-rzg2/conf/machine/include/tune-cortexa57-cortexa53.inc:2: including conf/machine/include/arm/arch-armv8.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv8.inc:1: including conf/machine/include/arm/arch-arm64.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-arm64.inc:3: including conf/machine/include/arm/arch-armv7ve.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv7ve.inc:8: including conf/machine/include/arm/arch-armv7a.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv7a.inc:8: including conf/machine/include/arm/arch-armv6.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv6.inc:8: including conf/machine/include/arm/arch-armv5-dsp.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv5-dsp.inc:4: including conf/machine/include/arm/arch-armv5.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv5.inc:8: including conf/machine/include/arm/arch-armv4.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv4.inc:15: including conf/machine/include/arm/arch-arm.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv4.inc:16: including conf/machine/include/arm/feature-arm-thumb.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv5.inc:9: including conf/machine/include/arm/feature-arm-vfp.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/machine/include/arm/arch-armv7a.inc:9: including conf/machine/include/arm/feature-arm-neon.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:747: including conf/machine-sdk/x86_64.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:748: including conf/distro/poky.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta-poky/conf/distro/poky.conf:101: including conf/distro/include/poky-world-exclude.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta-poky/conf/distro/poky.conf:102: including conf/distro/include/no-static-libs.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta-poky/conf/distro/poky.conf:103: including conf/distro/include/yocto-uninative.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:749: including conf/distro/defaultsetup.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/defaultsetup.conf:1: including conf/distro/include/default-providers.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/defaultsetup.conf:2: including conf/distro/include/default-versions.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/defaultsetup.conf:3: including conf/distro/include/default-distrovars.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/defaultsetup.conf:4: including conf/distro/include/world-broken.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/defaultsetup.conf:7: including conf/distro/include/tcmode-default.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/include/tcmode-default.inc:71: including conf/distro/include/as-needed.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/defaultsetup.conf:10: including conf/distro/include/tclibc-glibc.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/distro/defaultsetup.conf:12: including conf/distro/include/uninative-flags.inc
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:750: including conf/documentation.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:751: including conf/licenses.conf
+DEBUG: CONF /home/user/yocto/RZ/sources/poky/meta/conf/bitbake.conf:752: including conf/sanity.conf
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/patch.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass:4)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/terminal.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/patch.bbclass:11)
+Entering server connection loop
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/staging.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass:5)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/mirrors.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass:7)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/utils.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass:8)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/utility-tasks.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass:9)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/metadata_scm.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass:10)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/logging.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/base.bbclass:11)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/../meta-virtualization/classes/sanity-meta-virt.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/multilib_global.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta-poky/classes/poky-sanity.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/uninative.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/package_rpm.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/package.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/package_rpm.bbclass:1)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/packagedata.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/package.bbclass:41)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/chrpath.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/package.bbclass:42)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/insane.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/package.bbclass:45)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/buildstats.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/image-mklibs.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/linuxloader.bbclass (from /home/user/yocto/RZ/sources/poky/meta/classes/image-mklibs.bbclass:5)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/image-prelink.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/debian.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/devshell.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/sstate.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/license.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/remove-libtool.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/blacklist.bbclass (from configuration INHERITs:0)
+DEBUG: Inheriting /home/user/yocto/RZ/sources/poky/meta/classes/sanity.bbclass (from configuration INHERITs:0)
+DEBUG: Clearing SRCREV cache due to cache policy of: clear
+DEBUG: Using cache in '/home/user/yocto/RZ/rzg2-m-rocko/cache/local_file_checksum_cache.dat'
+DEBUG: Using cache in '/home/user/yocto/RZ/rzg2-m-rocko/cache/bb_codeparser.dat'
+DEBUG: Enabling uninative
+Accepting [<socket.socket fd=7, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0, laddr=bitbake.sock>]
+Connecting Client
+Running command ['setFeatures', [2]]
+Running command ['updateConfig', {'abort': True, 'force': False, 'invalidate_stamp': None, 'verbose': False, 'debug': 0, 'dry_run': False, 'dump_signatures': [], 'debug_domains': [], 'extra_assume_provided': [], 'profile': False, 'prefile': [], 'postfile': [], 'server_timeout': None}, {'PWD': '/home/user/yocto/ws/systemd-repo', 'HOME': '/home/user', 'BBPATH': '/home/user/yocto/RZ/rzg2-m-rocko', 'BB_ENV_EXTRAWHITE': 'ALL_PROXY BBPATH_EXTRA BB_NO_NETWORK BB_NUMBER_THREADS BB_SETSCENE_ENFORCE BB_SRCREV_POLICY DISTRO FTPS_PROXY FTP_PROXY GIT_PROXY_COMMAND HTTPS_PROXY HTTP_PROXY MACHINE NO_PROXY PARALLEL_MAKE SCREENDIR SDKMACHINE SOCKS5_PASSWD SOCKS5_USER SSH_AGENT_PID SSH_AUTH_SOCK STAMPS_DIR TCLIBC TCMODE all_proxy ftp_proxy ftps_proxy http_proxy https_proxy no_proxy ', 'TERM': 'xterm-256color', 'PATH': '/home/user/yocto/RZ/sources/poky/scripts:/home/user/yocto/RZ/sources/poky/bitbake/bin:/home/user/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin', 'LC_ALL': 'en_US.UTF-8', 'LS_COLORS': 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.Z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:', 'LESSCLOSE': '/usr/bin/lesspipe %s %s', 'LANG': 'en_US.UTF-8', 'TZ': 'Asia/Kolkata', 'HOSTNAME': '0a2e48efed08', 'OLDPWD': '/home/user/yocto/RZ/rzg2-m-rocko', 'BUILDDIR': '/home/user/yocto/RZ/rzg2-m-rocko', 'SHLVL': '1', 'LESSOPEN': '| /usr/bin/lesspipe %s', '_': '/home/user/yocto/RZ/sources/poky/bitbake/bin/bitbake'}, ['/home/user/yocto/RZ/sources/poky/bitbake/bin/bitbake', 'core-image-hmi']]
+Running command ['getVariable', 'BBINCLUDELOGS']
+Running command ['getVariable', 'BBINCLUDELOGS_LINES']
+Running command ['getSetVariable', 'BB_CONSOLELOG']
+Running command ['getUIHandlerNum']
+Running command ['setEventMask', 1, 20, {}, ['bb.runqueue.runQueueExitWait', 'bb.event.LogExecTTY', 'logging.LogRecord', 'bb.build.TaskFailed', 'bb.build.TaskBase', 'bb.event.ParseStarted', 'bb.event.ParseProgress', 'bb.event.ParseCompleted', 'bb.event.CacheLoadStarted', 'bb.event.CacheLoadProgress', 'bb.event.CacheLoadCompleted', 'bb.command.CommandFailed', 'bb.command.CommandExit', 'bb.command.CommandCompleted', 'bb.cooker.CookerExit', 'bb.event.MultipleProviders', 'bb.event.NoProvider', 'bb.runqueue.sceneQueueTaskStarted', 'bb.runqueue.runQueueTaskStarted', 'bb.runqueue.runQueueTaskFailed', 'bb.runqueue.sceneQueueTaskFailed', 'bb.event.BuildBase', 'bb.build.TaskStarted', 'bb.build.TaskSucceeded', 'bb.build.TaskFailedSilent', 'bb.build.TaskProgress', 'bb.event.ProcessStarted', 'bb.event.ProcessProgress', 'bb.event.ProcessFinished']]
+Running command ['getVariable', 'BB_DEFAULT_TASK']
+Running command ['setConfig', 'cmd', 'build']
+Running command ['buildTargets', ['core-image-hmi'], 'build']
+Connecting Client
+Disconnecting Client
+No timeout, exiting.
+Exiting
